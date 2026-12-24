@@ -6,3 +6,17 @@ Thumbs.db
 ~$*.xlsx
 *.tmp
 my-records/
+
+# Private keys and password stores
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
