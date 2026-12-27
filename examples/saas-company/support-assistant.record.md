@@ -396,7 +396,7 @@ The main path is prompt injection through a ticket: a sender writes instructions
 | Denial of service | Floods of tickets exhaust the model quota | Per-workload rate limit |
 | Elevation of privilege | The CRM service account reads every record | Code-level scope; intent validation due (NHI-06) |
 
-MAESTRO layers checked: 1, 2, 3, 7. OWASP: LLM01, LLM02, LLM06, ASI01, ASI02. MITRE ATLAS: AML.T0051, AML.T0053, AML.T0057.
+MAESTRO layers checked: 1, 2, 3, 7. OWASP (2026 lists): LLM01, LLM02, LLM03, ASI01, ASI02. MITRE ATLAS: AML.T0051, AML.T0053, AML.T0057.
 
 ## 7. Build documentation
 

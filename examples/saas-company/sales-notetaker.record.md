@@ -342,7 +342,7 @@ The main path is content spoken on a call being written into a recap that the to
 | Denial of service | Not material for this tool |  |
 | Elevation of privilege | The bot joins meetings beyond sales calls | Calendar scope limited to sales reps |
 
-MAESTRO layers checked: 1, 2, 3, 7. OWASP: LLM02, LLM06, ASI09. MITRE ATLAS: AML.T0051.
+MAESTRO layers checked: 1, 2, 3, 7. OWASP (2026 lists): LLM02, LLM03, ASI09. MITRE ATLAS: AML.T0051.
 
 ## 7. Build documentation
 

@@ -395,7 +395,7 @@ The main path is text in a record from another provider that tries to steer the 
 | Denial of service | Bulk requests exhaust the model quota | Per-tenant rate limits |
 | Elevation of privilege | The service account reads beyond the patient | Code-level scope (NHI-01) |
 
-MAESTRO layers checked: 1, 2, 3, 7. OWASP: LLM01, LLM02. MITRE ATLAS: AML.T0051, AML.T0057.
+MAESTRO layers checked: 1, 2, 3, 7. OWASP (2026 lists): LLM01, LLM02. MITRE ATLAS: AML.T0051, AML.T0057.
 
 ## 7. Build documentation
 
