@@ -29,6 +29,8 @@ named error code:
   E-RECORD-TIER      a record's scores or tier are incomplete or invalid, the tier is not the worst
                      rating, or the lethal trifecta is present in the scores without Severe or a
                      broken leg
+  E-SPREADSHEET      an inventory spreadsheet does not work out the tier by the rule below, or a
+                     drop-down list accepts values that are not on it
   E-RECORD-GAP       a control marked Gap has no finding naming it
   E-RECORD-CONTROLS  a record's required controls differ from the union rule
   E-RECORD-FLAGS     a record's agentic or impact-assessment flag disagrees with its scores
@@ -39,8 +41,10 @@ named error code:
 """
 import csv
 import hashlib
+import html
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 try:
@@ -395,10 +399,24 @@ for path in inventory_paths:
             ratings = [RANK.get((row.get(c) or "").replace("(u)", "").strip().lower(), 0) for c in RATED_COLS]
             tier_text = row.get("Tier", "")
             tier = RANK.get(tier_text.split("(")[0].strip().lower(), 0)
-            trifecta = (row.get("Trifecta") or "").strip().lower() == "applies"
+            trifecta_text = (row.get("Trifecta") or "").strip().lower()
+            trifecta = trifecta_text.startswith("applies")
+            # A blank or misspelled answer is not a Low. One Severe answer settles the tier by itself.
+            by_col = dict(zip(RATED_COLS, ratings))
+            unknown_words = [c for c in RATED_COLS if (row.get(c) or "").strip() and not by_col[c]]
+            if unknown_words or not re.match(r"(applies|broken|no\b|$)", trifecta_text):
+                err("E-RECORD-TIER", f"{rel}: {rid} has a value that is not a rating: {unknown_words or 'Trifecta'}")
+            needed = RATED_COLS[:7] + (["Autonomy", "Reversibility"] if by_col["Function"] >= 3 else [])
+            asks_trifecta = by_col["Sensitivity"] >= 3 or by_col["Audience"] >= 3
+            missing = [c for c in needed + (["Outside content"] if asks_trifecta else []) if not (row.get(c) or "").strip()]
+            if asks_trifecta and not trifecta_text:
+                missing.append("Trifecta")
+            if missing and not trifecta and max(ratings) < 4:
+                err("E-RECORD-TIER", f"{rel}: {rid} is incomplete, so it has no tier yet: no answer for {missing}")
+                continue
             if tier != (4 if trifecta else max(ratings)):
                 err("E-RECORD-TIER", f"{rel}: {rid} tier {tier_text!r} is not the worst of its ratings (or Severe for the trifecta)")
-            provisional = any("(u)" in (row.get(c) or "") for c in RATED_COLS)
+            provisional = any("(u)" in (row.get(c) or "") for c in RATED_COLS + ["Trifecta"])
             if "Provisional?" in row and (row["Provisional?"].strip().lower() == "yes") != provisional:
                 err("E-RECORD-TIER", f"{rid}: Provisional? is {row['Provisional?']!r} but the (u) marks say {provisional}")
             if rid in expected and str(expected[rid]).lower() != tier_text.split("(")[0].strip().lower():
@@ -406,6 +424,38 @@ for path in inventory_paths:
 for rid in expected:
     if rid not in seen_records:
         err("E-EXPECTED", f"expected tier for {rid} has no record")
+
+# ---- spreadsheets ----------------------------------------------------------------
+# The formulas are compared as text; a change to the rule is made here and in all three files.
+TIER_FORMULA = (
+    'IF(COUNTA(B#:Q#)=0,"",IF(OR(LEFT(Q#,7)="Applies",COUNTIF(F#:P#,"Severe")+COUNTIF(F#:P#,"Severe (u)")>0),"Sever'
+    'e",IF(OR(COUNTA(F#:P#)>SUMPRODUCT(COUNTIF(F#:P#,{"Low","Medium","High","Severe","Low (u)","Medium (u)","High ('
+    'u)","Severe (u)"})),AND(Q#<>"",LEFT(Q#,6)<>"Broken",Q#<>"No",LEFT(Q#,3)<>"No:")),"Check ratings",IF(OR(COUNTA('
+    'F#:L#)<7,AND(LEFT(L#,4)="High",COUNTA(M#:N#)<2),AND(OR(LEFT(F#,4)="High",LEFT(I#,4)="High"),OR(O#="",Q#=""))),'
+    '"Incomplete",IF(COUNTIF(F#:P#,"High*")>0,"High",IF(COUNTIF(F#:P#,"Medium*")>0,"Medium","Low"))))))')
+PROVISIONAL_FORMULA = (
+    'IF(COUNTA(B#:Q#)=0,"",IF(OR(COUNTIF(F#:Q#,"*(u)*")>0,R#="Incomplete",R#="Check ratings"),"Yes","No"))')
+SHEETS = ["kit/inventory.xlsx", "kit/ai-register.xlsx", "examples/consulting-practice/inventory.xlsx"]
+for rel in SHEETS:
+    if not (ROOT / rel).exists():
+        err("E-SPREADSHEET", f"{rel} is missing")
+        continue
+    with zipfile.ZipFile(ROOT / rel) as z:
+        pages = [z.read(n).decode("utf-8") for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n)]
+    cells = [dict(re.findall(r'<c r="([RS]\d+)"[^>]*><f>(.*?)</f>', p, re.S)) for p in pages]
+    found = next((c for c in cells if c), {})
+    for r in range(3, 203):
+        for col, want in (("R", TIER_FORMULA), ("S", PROVISIONAL_FORMULA)):
+            if html.unescape(found.get(f"{col}{r}", "")) != want.replace("#", str(r)):
+                err("E-SPREADSHEET", f"{rel}: {col}{r} does not hold the current formula")
+                break
+        else:
+            continue
+        break
+    for p in pages:
+        for tag in re.findall(r"<dataValidation [^>]*>", p):
+            if 'type="list"' in tag and not re.search(r'showErrorMessage="(1|true)"', tag):
+                err("E-SPREADSHEET", f"{rel}: a drop-down list accepts values that are not on it")
 
 # ---- profiles --------------------------------------------------------------------
 profile_paths = [ROOT / "kit/profile.yaml"] + sorted(ROOT.glob("examples/**/profile.yaml"))

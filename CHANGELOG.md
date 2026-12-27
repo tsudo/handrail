@@ -12,6 +12,13 @@ First public release of Handrail, built on the Three Surfaces model.
 - Optional Claude skill plugin: `handrail-assessor` and `handrail-advisor`.
 - `tools/check` for the data, templates and example records.
 
+### Fixed 27 December 2026
+
+- **The inventory spreadsheets could show a tool as safer than it is.** A row with unanswered questions got a tier from the answers it had, so one Low and ten blanks showed Low and not provisional. A misspelled rating was accepted and ignored. Both now show "Incomplete" or "Check ratings", and the drop-down lists refuse other values. This affected `kit/inventory.xlsx`, `kit/ai-register.xlsx` and the consulting example. **If you filled in an earlier copy, look again at any row with blank ratings.** The consulting example's own tiers were right and have not changed.
+- "Applies (u)" is a choice for a trifecta nobody can rule out. Before, typing it could lower the tier.
+- `tools/check` applies the same rule to CSV inventories and checks the spreadsheets.
+- The README says how to download the kit, and Level 1 gives one time for writing the policy.
+
 Level 3 (an ISO/IEC 42001 management system) is planned.
 
 ## Model history

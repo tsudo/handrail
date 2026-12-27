@@ -21,7 +21,7 @@ third_party_model: false      # true when an internal build sends data to a thir
 architecture: human_facing_llm   # human_facing_llm | machine_facing_llm | agentic | mcp_connected | edge_sovereign
 profile: default              # organization profile used, or "default" (model.yaml defaults)
 ceilings_in_force: {}         # from the profile, or the model.yaml defaults; looser values are ignored
-model_version: 0.5.0
+model_version: 0.6.0
 model_sha256: unverified      # SHA-256 of data/model.yaml, or "unverified"
 upstream_version: "AI Security Risk Workbook v3.0 (b775ec3)"   # catalog source checked against
 scores:                       # Low | Medium | High | Severe, worst plausible when unknown
