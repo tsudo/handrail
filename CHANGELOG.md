@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0
+## 2.1.0 (27 December 2026)
 
 Easier to start for a small business, and easier to connect for a mid-size organization. **No rating, tier or rule changed.** A list you have already filled in keeps every tier it had.
 
