@@ -4,7 +4,7 @@
 
 ## The short version
 
-- Use only the AI tools on our approved list, on the plan we approved.
+- Use only the AI tools on our approved list, on the plan we approved. Already using one that is not on it? Tell [owner] this week; you will have a decision within 30 days.
 - Never put client or customer information into a personal or free AI account.
 - Regulated information (health, payment, government ID numbers, anything about children) does not go into AI tools without written approval.
 - You review anything AI produces before it goes to a client or customer, or is used to decide something about a person.
