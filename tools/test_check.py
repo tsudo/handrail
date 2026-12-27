@@ -242,6 +242,50 @@ def fault_unconfirmed_trifecta(repo):
     edit_inventory(repo, {"Trifecta": "Broken (u)", "Provisional?": "Yes"})
 
 
+def fault_unconfirmed_applies(repo):
+    edit_inventory(repo, {"Trifecta": "Applies (u)", "Provisional?": "Yes"})
+
+
+# Each of the next faults leaves one thing wrong and everything else in the row right, so only that rule can catch it.
+def fault_audience_outside_not_needed(repo):
+    edit_inventory(repo, {"Sensitivity": "Medium", "Audience": "High", "Outside content": "Not needed", "Trifecta": "No",
+                          "Provisional?": "Yes"})
+
+
+def fault_reversibility_not_needed(repo):
+    edit_inventory(repo, {"Function": "High", "Autonomy": "Medium", "Reversibility": "Not needed", "Provisional?": "Yes"})
+
+
+def fault_unconfirmed_trigger(repo):
+    edit_inventory(repo, {"Sensitivity": "Medium", "Function": "High (u)", "Autonomy": "Not needed", "Reversibility": "Low",
+                          "Provisional?": "Yes"})
+
+
+def fault_trifecta_not_needed(repo):
+    edit_inventory(repo, {"Trifecta": "Not needed", "Provisional?": "Yes"})
+
+
+def fault_trailing_space(repo):
+    edit_inventory(repo, {"Contract": "Severe "})
+
+
+def fault_trifecta_trailing_space(repo):
+    edit_inventory(repo, {"Trifecta": "Applies "})
+
+
+def fault_owasp_2025(repo):
+    for p in ("data/crosswalks/owasp.yaml", "plugin/skills/handrail-assessor/data/owasp.yaml"):
+        edit(repo / p, "- id: LLM04\n    name: Supply Chain", "- id: LLM03\n    name: Supply Chain")
+
+
+def fault_today(repo):
+    edit(repo / "docs/level-1.md", "**Stop this first:**", "**Stop this last:**")
+
+
+def fault_reminder(repo):
+    fault_spreadsheet(repo, b"Name the setting that breaks the trifecta", b"All good")
+
+
 def fault_disclosure_not_needed(repo):
     edit_inventory(repo, {"Audience": "High", "Disclosure": "Not needed"})
 
@@ -321,6 +365,8 @@ def fault_link(repo):
     p.write_text(p.read_text(encoding="utf-8") + "\n[broken](docs/does-not-exist.md)\n", encoding="utf-8", newline="\n")
 
 
+# A third item is text the error line must also hold, where another rule raises the same code for the same fault.
+NOT_WORST = "is not the worst of its ratings"
 FAULTS = [
     ("E-MODEL", fault_model),
     ("E-CATALOG", fault_catalog),
@@ -347,7 +393,17 @@ FAULTS = [
     ("E-RECORD-TIER", fault_blank_rating),
     ("E-RECORD-TIER", fault_misspelled_rating),
     ("E-RECORD-TIER", fault_blank_trifecta),
-    ("E-RECORD-TIER", fault_unconfirmed_trifecta),
+    ("E-RECORD-TIER", fault_unconfirmed_trifecta, NOT_WORST),
+    ("E-RECORD-TIER", fault_unconfirmed_applies, NOT_WORST),
+    ("E-RECORD-TIER", fault_audience_outside_not_needed, "no answer for ['Outside content']"),
+    ("E-RECORD-TIER", fault_reversibility_not_needed, "no answer for ['Reversibility']"),
+    ("E-RECORD-TIER", fault_unconfirmed_trigger, "no answer for ['Autonomy']"),
+    ("E-RECORD-TIER", fault_trifecta_not_needed, "not one of the choices in ['Trifecta']"),
+    ("E-RECORD-TIER", fault_trailing_space, NOT_WORST),
+    ("E-RECORD-TIER", fault_trifecta_trailing_space, NOT_WORST),
+    ("E-CROSSWALK", fault_owasp_2025),
+    ("E-TEMPLATE", fault_today),
+    ("E-SPREADSHEET", fault_reminder),
     ("E-RECORD-TIER", fault_disclosure_not_needed),
     ("E-SPREADSHEET", fault_spreadsheet),
     ("E-SPREADSHEET", fault_dropdown),
@@ -375,18 +431,29 @@ def main():
         print("FAIL baseline: the unmodified repository does not pass\n" + out)
         return 1
     print("ok   baseline passes")
-    for expected, plant in FAULTS:
+    for expected, plant, *text in FAULTS:
         tmp, repo = copy()
         try:
             extra = plant(repo) or []
             code, out = run(repo, extra)
-            hit = code != 0 and any(line.startswith(expected + " ") for line in out.splitlines())
+            hit = code != 0 and any(line.startswith(expected + " ") and all(x in line for x in text) for line in out.splitlines())
             print(("ok   " if hit else "FAIL ") + f"{expected:<18} {'caught' if hit else 'not caught'}")
             if not hit:
                 failures += 1
                 print(out)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+    # The test for "(u)" on the trifecta must fail when the rule that rates it Severe is gone.
+    tmp, repo = copy()
+    edit(repo / "tools/check", ' or "(u)" in trifecta_text', "")
+    fault_unconfirmed_trifecta(repo)
+    code, out = run(repo)
+    shutil.rmtree(tmp, ignore_errors=True)
+    if NOT_WORST in out or "E-RECORD-TIER" not in out:
+        print("FAIL the test for an unconfirmed trifecta passes without the rule it tests\n" + out)
+        failures += 1
+    else:
+        print("ok   the unconfirmed trifecta test depends on its rule")
     print("all seeded faults caught" if not failures else f"{failures} seeded fault(s) not caught")
     return 1 if failures else 0
 
