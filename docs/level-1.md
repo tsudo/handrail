@@ -2,11 +2,23 @@
 
 *The level wording inside the rubric blocks on this page comes from `data/model.yaml`; for six questions and the data classes it is adapted from the AI Security Risk Workbook v3.0 by Jason Robbins and stays Apache-2.0. See NOTICE.*
 
+## Do this today
+
+<!-- today -->
+1. **Write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
+2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it.
+3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. Switch that part off until you have looked at it.
+4. **Give every other tool already in use 30 days.** Name one person who decides. By day 30 each tool has a decision, or its use stops.
+5. **Tell everyone today** about lines 2 and 3, and who to ask before using a new tool.
+<!-- /today -->
+
+## The afternoon
+
 For small teams that buy AI tools rather than build them. You end up with four documents, five if anything AI produces reaches your clients.
 
 **Plan on about four hours for four tools, each used for one purpose.** The times below are for that. Each extra row (a tool used for a second purpose, or a fifth tool) adds about 30 minutes. Three things wait until within 30 days: the last two vendor questions (who else gets your data, and where it is stored), the switch-off steps on the incident card, and the staff briefing. None changes a rating.
 
-A filled-in version for a [five-person consulting practice](../examples/consulting-practice/README.md) is there if you want to see one. Unfamiliar words are in the [glossary](glossary.md).
+Two filled-in versions are there if you want to see one: a [four-person property management office](../examples/property-office/README.md) and a [five-person consulting practice](../examples/consulting-practice/README.md). Unfamiliar words are in the [glossary](glossary.md).
 
 | Step | Time for four tools |
 | --- | --- |
@@ -37,11 +49,11 @@ A tool used two ways, such as a chat assistant for internal research and for cli
 
 ## Step 3: Check each vendor's terms, questions 1 to 3 (15 minutes per tool)
 
-For each tool, answer questions 1 to 3 of the [vendor terms check](../kit/vendor-terms-check.md): training, retention and the data processing agreement. Those three set two of your ratings. The [plan-tiers guide](plan-tiers.md) says where vendors usually put each answer. Questions 4 and 5 can wait up to 30 days.
+For each tool, answer questions 1 to 3 of the [vendor terms check](../kit/vendor-terms-check.md): training, retention and the data processing agreement. Those three set two of your ratings. The [plan-tiers guide](plan-tiers.md) says where vendors usually put each answer. Questions 4 and 5 can wait up to 30 days. If you cannot find an answer, send the vendor the [ready email](../kit/vendor-email.md).
 
 ## Step 4: Score each tool (15 minutes per tool)
 
-Use the [quick-score worksheet](../kit/quick-score-worksheet.md): seven questions, plus follow-ups when a tool handles confidential information, can act on its own, answers people outside your organization, or produces output that reaches clients. Rate each tool as it is set up today, and check the settings the worksheet asks about in the tool's admin console as you go. The worst rating, follow-ups included, is the tool's tier. If you will use the client disclosure in Step 8, rate Disclosure High for now and update it in Step 8. Copy the ratings into the inventory. If its Tier column says Incomplete, a question has no answer yet; pick "Not needed" for a follow-up that does not apply.
+Use the [quick-score worksheet](../kit/quick-score-worksheet.md): seven questions, plus follow-ups when a tool handles confidential information, can act on its own, answers people outside your organization, or produces output that reaches clients. Rate each tool as it is set up today, and check the settings the worksheet asks about in the tool's admin console as you go. The worst rating, follow-ups included, is the tool's tier. If you will use the client disclosure in Step 8, rate Disclosure High for now and update it in Step 8. Copy the ratings into the inventory. If its Tier column says Incomplete, a question has no answer yet; pick "Not needed" for a follow-up that does not apply. The Trifecta column has no "Not needed": pick "No" when it does not apply.
 
 <!-- rubric: data.sensitivity -->
 - **Low:** Public information only.
@@ -74,17 +86,32 @@ The owner decides each tool once, by tier, and records one of four decisions: Al
 
 Review it every three months. If any item stops being true, the tool is Severe again and needs an exception. At Level 2 this is the designed path in the policy.
 
+**If most of your list is Severe, that is normal on a first pass.** Take the Severe uses in this order:
+
+1. Client or regulated information going into personal accounts, or into a plan that trains on it. Stop it today. If you do not know whether the plan trains on it, treat it as if it does. Often the same tool on a business plan solves it.
+2. Anything that sends, posts, changes or deletes things by itself. Switch that part off, then score it again.
+3. The rest.
+
+**Already in use, not yet decided.** People are using tools today that you have not decided on. Stopping all of them at once sends the use out of sight, so give them time:
+
+- Add the tool to the inventory within a week of finding it. Leave "Owner's decision" blank and put the date 30 days from the day you listed it in "Next review".
+- Until that date, people may go on using it as they do now, except for the first two kinds in the list above, which stop today.
+- By that date the owner decides, or the use stops. The 30 days are time to decide, not an approval.
+- A tool nobody uses yet gets no 30 days. It waits for a decision.
+
+Level 2 gives such tools the same 30 days, in section 6 of its [charter](../kit/charter.md).
+
 Write the decision and any conditions in the inventory. A High tool is decided once per tool and purpose; after that, everyday use under the conditions needs no further asking.
 
 **If a condition lowers a rating**, such as switching off automatic sharing or web browsing, score the tool again with the condition and keep both tiers in the inventory ("Tier as first set up"). Do this whenever the tier depends on a setting, even one that was already off when you checked. The decision holds only while the condition does.
 
 ## Step 6: Write the policy (20 minutes)
 
-Fill the Level 1 sections of the [policy](../kit/policy.md). The approved and banned list comes straight from the inventory. Starting from the [example policy](../examples/consulting-practice/policy.md) is faster.
+Fill the Level 1 sections of the [policy](../kit/policy.md). The approved and banned list comes straight from the inventory. There is a [Word file with only those sections](../kit/word/ai-use-policy-level-1.docx): fill the yellow parts. Starting from an [example policy](../examples/property-office/policy.md) is faster.
 
 ## Step 7: Prepare for something going wrong (10 minutes now)
 
-Fill the contacts on the [incident card](../kit/incident-card.md) now. Add how to switch off each tool within 30 days; the card says where the switch usually is.
+Fill the contacts on the [incident card](../kit/incident-card.md) now ([Word file](../kit/word/incident-card.docx)). Add how to switch off each tool within 30 days; the card says where the switch usually is.
 
 ## Step 8: If AI output reaches clients (15 minutes)
 
@@ -94,11 +121,14 @@ Use the [client disclosure language](../kit/client-disclosure.md) in your engage
 
 - Vendor terms questions 4 and 5 for each tool.
 - Switch-off steps for each tool on the incident card.
-- Share the [staff briefing](../kit/staff-briefing.md).
+- Share the [staff briefing](../kit/staff-briefing.md) ([Word file](../kit/word/staff-briefing.docx)).
+- A decision for every tool that was already in use when you started.
 
 ## Then
 
 Review each tool on the date in its inventory row: a year for Low and Medium, six months for High, three months for a Severe exception. Review sooner when someone wants a new tool or a vendor changes its terms. Move to [Level 2](level-2.md) when customers start asking how you govern AI, when you have more than one decision-maker, or when you build AI yourself.
+
+If you hire, lend, rent out homes, insure or treat patients in a place on the [laws and dates](laws-and-dates.md) page, read its row before you use AI for those decisions.
 
 <!-- licence-footer -->
 

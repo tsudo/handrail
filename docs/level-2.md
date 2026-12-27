@@ -54,7 +54,7 @@ Once a tool is live, walk the verification section of its record. Review each us
 
 ## EU AI Act
 
-If the EU trigger applies, record it in the register against each affected use case and take one question to legal counsel: for this system, are you a provider, a deployer, or both? Your obligations depend on the answer and on whether the system is high-risk under the Act. A fuller EU guide is planned.
+If the EU trigger applies, record it in the register against each affected use case and check the dates in [laws and dates](laws-and-dates.md) and take one question to legal counsel: for this system, are you a provider, a deployer, or both? Your obligations depend on the answer and on whether the system is high-risk under the Act. The main duties for high-risk uses start on 2 December 2027 (Annex III, such as hiring) and 2 August 2028 (AI in regulated products). A fuller EU guide is planned.
 
 ## When customers ask about ISO/IEC 42001
 
@@ -62,7 +62,11 @@ See [what Level 2 evidences](what-level-2-evidences.md): which clauses and Annex
 
 ## When customers send a security questionnaire or ask about SOC 2
 
-The [master crosswalk](crosswalk.md) ([spreadsheet](../kit/crosswalk.xlsx)) lists every control with its SOC 2, ISO/IEC 42001, NIST AI RMF, OWASP, MITRE ATLAS, EU AI Act and CSA AI Controls Matrix references. Filter its By framework sheet by a SOC 2 criterion to see which AI controls support it; the assessment records that list those controls hold the evidence.
+The [master crosswalk](crosswalk.md) ([spreadsheet](../kit/crosswalk.xlsx)) lists every control with its SOC 2, ISO/IEC 42001, NIST AI RMF, OWASP, MITRE ATLAS, EU AI Act and CSA AI Controls Matrix references. Filter its By framework sheet by a SOC 2 criterion to see which AI controls support it; the assessment records that list those controls hold the evidence. Keep the answers you give in the [questionnaire answers sheet](../kit/questionnaire-answers.md), so each one is written and approved once.
+
+## When leadership asks how it is going
+
+Fill the one-page [board report](../kit/board-report.md) each quarter from the register. If you already keep a risk list, a vendor process or an incident plan, [connect Handrail to them](where-handrail-plugs-in.md).
 
 <!-- licence-footer -->
 

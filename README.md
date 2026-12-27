@@ -6,6 +6,20 @@ Handrail is an open kit for deciding which AI tools your organization can use, o
 
 At its core is the **Three Surfaces** model. Every use of AI touches three surfaces: the **data** it handles, the **people** who see and rely on what it produces, and the **capability** it has to act on its own. Rate each Low, Medium, High or Severe. The worst rating decides.
 
+## Do this today
+
+For a small business with no AI rules yet.
+
+<!-- today -->
+1. **Write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
+2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it.
+3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. Switch that part off until you have looked at it.
+4. **Give every other tool already in use 30 days.** Name one person who decides. By day 30 each tool has a decision, or its use stops.
+5. **Tell everyone today** about lines 2 and 3, and who to ask before using a new tool.
+<!-- /today -->
+
+Then set aside an afternoon for [Level 1](docs/level-1.md). It gives you a decided list and a policy.
+
 ## Start here
 
 | If you are | Start with | You end up with |
@@ -13,12 +27,14 @@ At its core is the **Three Surfaces** model. Every use of AI touches three surfa
 | New to this | [The 101](docs/101.md) | Ten minutes, the whole idea |
 | A small team that buys AI tools | [Level 1](docs/level-1.md) | A one-page policy, a rated list of your AI tools, a vendor terms check and an incident card |
 | A growing company, or customers are asking | [Level 2](docs/level-2.md) | Named owners, an intake form, an assessment record per tool, a register, a review calendar |
+| Already running a risk list, vendor process or incident plan | [Where Handrail plugs in](docs/where-handrail-plugs-in.md) | One connected set, and the least to have if you have none |
+| Wondering which AI laws have dates | [Laws and dates](docs/laws-and-dates.md) | A short table with official links and the day each was checked |
 | Preparing for an ISO/IEC 42001 audit | [What Level 2 evidences](docs/what-level-2-evidences.md) | An honest map of what Level 2 covers and what Level 3 adds (Level 3 is planned) |
 | Mapping AI controls to SOC 2, ISO/IEC 42001, NIST or the EU AI Act | [Master crosswalk](docs/crosswalk.md) ([spreadsheet](kit/crosswalk.xlsx)) | Every control with its framework references; the spreadsheet covers eight frameworks and filters by any of them |
 
 To get the files, [download everything as one zip](https://github.com/tsudo/handrail/archive/refs/heads/main.zip), unzip it and open the `kit` folder. You do not need a GitHub account.
 
-No software is required. Every template is a Markdown file or a spreadsheet; the inventory and register spreadsheets have drop-down lists and work out tiers for you. An optional skill plugin for Claude helps you score tools and draft documents.
+No software is required. The policy, incident card and staff briefing are [Word files](kit/word/) you can fill in. The inventory and register are spreadsheets with drop-down lists that work out tiers for you. The other templates are plain text (Markdown) files; read them on GitHub and copy what you need. An optional skill plugin for Claude helps you score tools and draft documents.
 
 ## What is in the repository
 
@@ -26,10 +42,10 @@ No software is required. Every template is a Markdown file or a spreadsheet; the
 | --- | --- |
 | `docs/` | Everything to read: the 101, the Level 1 and Level 2 walkthroughs, the reasoning behind the model, single-task guides, the master crosswalk, a glossary and references |
 | `kit/` | Everything to copy: templates and spreadsheets. Each has sections marked Level 1, Level 2 or Level 3; fill the sections for your level |
-| `examples/` | Two fictional organizations, filled in: a consulting practice at Level 1 and a SaaS company at Level 2 |
+| `examples/` | Three fictional organizations, filled in: a property management office and a consulting practice at Level 1, and a SaaS company at Level 2 |
 | `data/` | The model, the function and control catalog, and framework crosswalks, as YAML |
 | `plugin/` | The optional Claude skill plugin: an assessor and an advisor |
-| `tools/` | `check`, which validates the data, templates and example records |
+| `tools/` | `check`, which validates the data, templates and example records, and `make-word`, which makes the Word files from the Markdown |
 
 ## The model in one table
 
@@ -50,6 +66,8 @@ python tools/check
 ```
 
 `check` needs Python 3.10 or later and PyYAML; it is tested on Python 3.13 and 3.14, and runs on every push.
+
+The Word files in `kit/word/` are made from the Markdown in `kit/`. To change one, edit the Markdown, then run `pip install python-docx==1.2.0 lxml==6.1.3` and `python tools/make-word`.
 
 ## Credits and licences
 

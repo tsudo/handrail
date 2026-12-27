@@ -12,6 +12,8 @@ Five questions to answer from each AI vendor's own terms for the plan you use. C
 | 4. Which other companies (subprocessors, model providers) receive our data? | | | Record only; within 30 days |
 | 5. Where is our data processed and stored? | | | Record only, unless a client contract restricts location |
 
+If you cannot find an answer, send the vendor the [ready email with these five questions](vendor-email.md).
+
 **Level 2 adds**
 
 | Question | Answer | Where it says so |

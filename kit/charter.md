@@ -45,7 +45,7 @@ In section 2 of the assessment record: the decision, conditions, who decided, th
 
 ## 7. Reporting
 
-Each quarter the chair reports to [leadership]: requests received and decided, decision times against target, open exceptions, findings open past their due date, and incidents.
+Each quarter the chair reports to [leadership]: requests received and decided, decision times against target, open exceptions, findings open past their due date, and incidents. Use the one-page [board report](board-report.md).
 
 <!-- licence-footer -->
 

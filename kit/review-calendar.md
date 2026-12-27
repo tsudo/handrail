@@ -28,7 +28,7 @@ Any of these starts a review of the affected use case within two weeks:
 | Month | What is due |
 | --- | --- |
 | Every month | Severe exceptions; overdue findings |
-| Every quarter | High-tier use cases; committee report |
+| Every quarter | High-tier use cases; [board report](board-report.md) |
 | Every six months | Medium-tier use cases |
 | Every year | Low-tier use cases; the AI policy; the roles sheet; staff briefing refresher |
 
