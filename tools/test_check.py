@@ -238,7 +238,15 @@ def fault_blank_trifecta(repo):
     edit_inventory(repo, {"Trifecta": ""})
 
 
-def fault_spreadsheet(repo, old=b'"Incomplete"', new=b'"Low"'):
+def fault_unconfirmed_trifecta(repo):
+    edit_inventory(repo, {"Trifecta": "Broken (u)", "Provisional?": "Yes"})
+
+
+def fault_disclosure_not_needed(repo):
+    edit_inventory(repo, {"Audience": "High", "Disclosure": "Not needed"})
+
+
+def fault_spreadsheet(repo, old=b',"Incomplete",IF(', new=b',"Low",IF('):
     import zipfile
     p = repo / "kit/inventory.xlsx"
     with zipfile.ZipFile(p) as z:
@@ -339,6 +347,8 @@ FAULTS = [
     ("E-RECORD-TIER", fault_blank_rating),
     ("E-RECORD-TIER", fault_misspelled_rating),
     ("E-RECORD-TIER", fault_blank_trifecta),
+    ("E-RECORD-TIER", fault_unconfirmed_trifecta),
+    ("E-RECORD-TIER", fault_disclosure_not_needed),
     ("E-SPREADSHEET", fault_spreadsheet),
     ("E-SPREADSHEET", fault_dropdown),
     ("E-RECORD-FLAGS", fault_architecture),

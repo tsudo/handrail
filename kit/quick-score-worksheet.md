@@ -101,7 +101,7 @@ Rating: ______ Evidence: ____________________
 
 ## Follow-up questions
 
-Answer every follow-up whose trigger applies. Its ratings count toward the tier just like the seven.
+Answer every follow-up whose trigger applies. Its ratings count toward the tier just like the seven. For one that does not apply, write "Not needed"; do not leave it blank.
 
 **If question 1 is High or Severe, or the tool answers people outside your organization directly**, check for the "lethal trifecta": sensitive data, plus content from outside, plus a way to send data out.
 

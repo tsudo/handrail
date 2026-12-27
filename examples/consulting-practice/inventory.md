@@ -1,6 +1,6 @@
 # AI inventory: Example Advisory
 
-*Fictional worked example. The same rows, with every column, are in [inventory.csv](inventory.csv). Columns left out here (used by, used for, autonomy, reversibility, provisional, exception) are blank or as the CSV shows.*
+*Fictional worked example. The same rows, with every column, are in [inventory.csv](inventory.csv). Columns left out here (used by, used for, autonomy, reversibility, provisional, exception) are as the CSV shows.*
 
 | ID | Tool and plan | Information that goes in | Sensitivity | Retention | Contract | Audience | Reliance | Impact | Function | Outside content | Disclosure | Trifecta | Tier | Tier as first set up | Owner's decision | Conditions | Next review |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

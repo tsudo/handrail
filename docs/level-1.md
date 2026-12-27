@@ -41,7 +41,7 @@ For each tool, answer questions 1 to 3 of the [vendor terms check](../kit/vendor
 
 ## Step 4: Score each tool (15 minutes per tool)
 
-Use the [quick-score worksheet](../kit/quick-score-worksheet.md): seven questions, plus follow-ups when a tool handles confidential information, can act on its own, answers people outside your organization, or produces output that reaches clients. Rate each tool as it is set up today, and check the settings the worksheet asks about in the tool's admin console as you go. The worst rating, follow-ups included, is the tool's tier. If you will use the client disclosure in Step 8, rate Disclosure High for now and update it in Step 8. Copy the ratings into the inventory. If its Tier column says Incomplete, a question that applies has no answer yet.
+Use the [quick-score worksheet](../kit/quick-score-worksheet.md): seven questions, plus follow-ups when a tool handles confidential information, can act on its own, answers people outside your organization, or produces output that reaches clients. Rate each tool as it is set up today, and check the settings the worksheet asks about in the tool's admin console as you go. The worst rating, follow-ups included, is the tool's tier. If you will use the client disclosure in Step 8, rate Disclosure High for now and update it in Step 8. Copy the ratings into the inventory. If its Tier column says Incomplete, a question has no answer yet; pick "Not needed" for a follow-up that does not apply.
 
 <!-- rubric: data.sensitivity -->
 - **Low:** Public information only.

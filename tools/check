@@ -41,9 +41,9 @@ named error code:
 """
 import csv
 import hashlib
-import html
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -396,29 +396,38 @@ for path in inventory_paths:
             if not rid:
                 continue
             seen_records.add(rid)
-            ratings = [RANK.get((row.get(c) or "").replace("(u)", "").strip().lower(), 0) for c in RATED_COLS]
+            answers = {c: (row.get(c) or "").strip().lower() for c in RATED_COLS}
+            follow_ups = RATED_COLS[7:]
+            ratings = [RANK.get(a.removesuffix(" (u)"), 0) for a in answers.values()]
+            by_col = dict(zip(RATED_COLS, ratings))
             tier_text = row.get("Tier", "")
             tier = RANK.get(tier_text.split("(")[0].strip().lower(), 0)
             trifecta_text = (row.get("Trifecta") or "").strip().lower()
-            trifecta = trifecta_text.startswith("applies")
+            trifecta = trifecta_text.startswith("applies") or "(u)" in trifecta_text
             # A blank or misspelled answer is not a Low. One Severe answer settles the tier by itself.
-            by_col = dict(zip(RATED_COLS, ratings))
-            unknown_words = [c for c in RATED_COLS if (row.get(c) or "").strip() and not by_col[c]]
-            if unknown_words or not re.match(r"(applies|broken|no\b|$)", trifecta_text):
-                err("E-RECORD-TIER", f"{rel}: {rid} has a value that is not a rating: {unknown_words or 'Trifecta'}")
-            needed = RATED_COLS[:7] + (["Autonomy", "Reversibility"] if by_col["Function"] >= 3 else [])
-            asks_trifecta = by_col["Sensitivity"] >= 3 or by_col["Audience"] >= 3
-            missing = [c for c in needed + (["Outside content"] if asks_trifecta else []) if not (row.get(c) or "").strip()]
-            if asks_trifecta and not trifecta_text:
+            wrong = [c for c, a in answers.items() if a and not by_col[c] and not (a == "not needed" and c in follow_ups)]
+            if trifecta_text not in ("", "applies", "applies (u)", "broken", "no"):
+                wrong.append("Trifecta")
+            if wrong:
+                err("E-RECORD-TIER", f"{rel}: {rid} has a value that is not one of the choices in {wrong}")
+            needed = set()
+            if by_col["Function"] >= 3:
+                needed |= {"Autonomy", "Reversibility"}
+            if by_col["Sensitivity"] >= 3 or by_col["Audience"] >= 3:
+                needed |= {"Outside content"}
+            if by_col["Audience"] >= 3:
+                needed |= {"Disclosure"}
+            missing = [c for c, a in answers.items() if not a or (a == "not needed" and c in needed)]
+            if "Outside content" in needed and not trifecta_text:
                 missing.append("Trifecta")
             if missing and not trifecta and max(ratings) < 4:
-                err("E-RECORD-TIER", f"{rel}: {rid} is incomplete, so it has no tier yet: no answer for {missing}")
-                continue
-            if tier != (4 if trifecta else max(ratings)):
+                if tier_text.strip().lower() != "incomplete":
+                    err("E-RECORD-TIER", f"{rel}: {rid} is incomplete, so it has no tier yet: no answer for {missing}")
+            elif tier != (4 if trifecta else max(ratings)):
                 err("E-RECORD-TIER", f"{rel}: {rid} tier {tier_text!r} is not the worst of its ratings (or Severe for the trifecta)")
-            provisional = any("(u)" in (row.get(c) or "") for c in RATED_COLS + ["Trifecta"])
+            provisional = bool(missing or wrong) or any("(u)" in a for a in [*answers.values(), trifecta_text])
             if "Provisional?" in row and (row["Provisional?"].strip().lower() == "yes") != provisional:
-                err("E-RECORD-TIER", f"{rid}: Provisional? is {row['Provisional?']!r} but the (u) marks say {provisional}")
+                err("E-RECORD-TIER", f"{rid}: Provisional? is {row['Provisional?']!r} but the (u) marks and missing answers say {provisional}")
             if rid in expected and str(expected[rid]).lower() != tier_text.split("(")[0].strip().lower():
                 err("E-EXPECTED", f"{rel}: {rid} tier {tier_text!r} differs from the frozen expectation {expected[rid]}")
 for rid in expected:
@@ -428,34 +437,46 @@ for rid in expected:
 # ---- spreadsheets ----------------------------------------------------------------
 # The formulas are compared as text; a change to the rule is made here and in all three files.
 TIER_FORMULA = (
-    'IF(COUNTA(B#:Q#)=0,"",IF(OR(LEFT(Q#,7)="Applies",COUNTIF(F#:P#,"Severe")+COUNTIF(F#:P#,"Severe (u)")>0),"Sever'
-    'e",IF(OR(COUNTA(F#:P#)>SUMPRODUCT(COUNTIF(F#:P#,{"Low","Medium","High","Severe","Low (u)","Medium (u)","High ('
-    'u)","Severe (u)"})),AND(Q#<>"",LEFT(Q#,6)<>"Broken",Q#<>"No",LEFT(Q#,3)<>"No:")),"Check ratings",IF(OR(COUNTA('
-    'F#:L#)<7,AND(LEFT(L#,4)="High",COUNTA(M#:N#)<2),AND(OR(LEFT(F#,4)="High",LEFT(I#,4)="High"),OR(O#="",Q#=""))),'
-    '"Incomplete",IF(COUNTIF(F#:P#,"High*")>0,"High",IF(COUNTIF(F#:P#,"Medium*")>0,"Medium","Low"))))))')
+    'IF(COUNTA(B#:Q#)=0,"",IF(OR(LEFT(Q#,7)="Applies",ISNUMBER(SEARCH("(u)",Q#)),COUNTIF(F#:P#,"Severe")+COUNTIF(F#'
+    ':P#,"Severe (u)")>0),"Severe",IF(OR(COUNTA(F#:P#)>SUMPRODUCT(COUNTIF(F#:P#,{"Low","Medium","High","Severe","Lo'
+    'w (u)","Medium (u)","High (u)","Severe (u)"}))+COUNTIF(M#:P#,"Not needed"),AND(Q#<>"",Q#<>"Applies",Q#<>"Appli'
+    'es (u)",Q#<>"Broken",Q#<>"No")),"Check ratings",IF(OR(COUNTA(F#:P#)<11,AND(OR(LEFT(L#,4)="High",LEFT(L#,6)="Se'
+    'vere"),COUNTIF(M#:N#,"Not needed")>0),AND(OR(OR(LEFT(F#,4)="High",LEFT(F#,6)="Severe"),OR(LEFT(I#,4)="High",LE'
+    'FT(I#,6)="Severe")),OR(O#="Not needed",Q#="")),AND(OR(LEFT(I#,4)="High",LEFT(I#,6)="Severe"),P#="Not needed"))'
+    ',"Incomplete",IF(COUNTIF(F#:P#,"High*")>0,"High",IF(COUNTIF(F#:P#,"Medium*")>0,"Medium","Low"))))))')
 PROVISIONAL_FORMULA = (
-    'IF(COUNTA(B#:Q#)=0,"",IF(OR(COUNTIF(F#:Q#,"*(u)*")>0,R#="Incomplete",R#="Check ratings"),"Yes","No"))')
-SHEETS = ["kit/inventory.xlsx", "kit/ai-register.xlsx", "examples/consulting-practice/inventory.xlsx"]
-for rel in SHEETS:
+    'IF(COUNTA(B#:Q#)=0,"",IF(OR(COUNTIF(F#:Q#,"*(u)*")>0,COUNTA(F#:P#)>SUMPRODUCT(COUNTIF(F#:P#,{"Low","Medium","H'
+    'igh","Severe","Low (u)","Medium (u)","High (u)","Severe (u)"}))+COUNTIF(M#:P#,"Not needed"),AND(Q#<>"",Q#<>"Ap'
+    'plies",Q#<>"Applies (u)",Q#<>"Broken",Q#<>"No"),COUNTA(F#:P#)<11,AND(OR(LEFT(L#,4)="High",LEFT(L#,6)="Severe")'
+    ',COUNTIF(M#:N#,"Not needed")>0),AND(OR(OR(LEFT(F#,4)="High",LEFT(F#,6)="Severe"),OR(LEFT(I#,4)="High",LEFT(I#,'
+    '6)="Severe")),OR(O#="Not needed",Q#="")),AND(OR(LEFT(I#,4)="High",LEFT(I#,6)="Severe"),P#="Not needed")),"Yes"'
+    ',"No"))')
+SHEETS = {"kit/inventory.xlsx": "Inventory", "kit/ai-register.xlsx": "Inventory (Level 1)",
+          "examples/consulting-practice/inventory.xlsx": "Inventory"}
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+for rel, wanted in SHEETS.items():
     if not (ROOT / rel).exists():
         err("E-SPREADSHEET", f"{rel} is missing")
         continue
     with zipfile.ZipFile(ROOT / rel) as z:
-        pages = [z.read(n).decode("utf-8") for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml$", n)]
-    cells = [dict(re.findall(r'<c r="([RS]\d+)"[^>]*><f>(.*?)</f>', p, re.S)) for p in pages]
-    found = next((c for c in cells if c), {})
-    for r in range(3, 203):
-        for col, want in (("R", TIER_FORMULA), ("S", PROVISIONAL_FORMULA)):
-            if html.unescape(found.get(f"{col}{r}", "")) != want.replace("#", str(r)):
-                err("E-SPREADSHEET", f"{rel}: {col}{r} does not hold the current formula")
-                break
-        else:
-            continue
-        break
-    for p in pages:
-        for tag in re.findall(r"<dataValidation [^>]*>", p):
-            if 'type="list"' in tag and not re.search(r'showErrorMessage="(1|true)"', tag):
-                err("E-SPREADSHEET", f"{rel}: a drop-down list accepts values that are not on it")
+        targets = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+        pages = {}
+        for s in ET.fromstring(z.read("xl/workbook.xml")).iterfind("m:sheets/m:sheet", NS):
+            t = targets[s.get(REL)]
+            pages[s.get("name")] = ET.fromstring(z.read(t.lstrip("/") if t.startswith("/") else "xl/" + t))
+    if wanted not in pages:
+        err("E-SPREADSHEET", f"{rel} has no sheet named {wanted}")
+        continue
+    held = {c.get("r"): c.findtext("m:f", "", NS) for c in pages[wanted].iterfind(".//m:c", NS)}
+    wrong = [f"{col}{r}" for r in range(3, 203) for col, want in (("R", TIER_FORMULA), ("S", PROVISIONAL_FORMULA))
+             if held.get(f"{col}{r}") != want.replace("#", str(r))]
+    if wrong:
+        err("E-SPREADSHEET", f"{rel}: {len(wrong)} cell(s) do not hold the current formula, the first is {wrong[0]}")
+    for name, page in pages.items():
+        for v in page.iterfind(".//m:dataValidation", NS):
+            if v.get("type") == "list" and v.get("showErrorMessage") not in ("1", "true"):
+                err("E-SPREADSHEET", f"{rel}: {name} {v.get('sqref')}: a drop-down list accepts values that are not on it")
 
 # ---- profiles --------------------------------------------------------------------
 profile_paths = [ROOT / "kit/profile.yaml"] + sorted(ROOT.glob("examples/**/profile.yaml"))
