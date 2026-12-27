@@ -1,6 +1,8 @@
 # AI use policy
 
-*Template. Replace the bracketed text. Fill the Level 1 sections; add the Level 2 sections when you reach Level 2. Delete these italic notes when you are done.*
+*Template. Replace the bracketed text. Delete these italic notes when you are done.*
+
+*At Level 1, fill sections 1 to 9. Sections 10 to 12 are for Level 2.*
 
 **[Organization name]: AI use policy**
 **Owner:** [name] **Approved by:** [name] **Effective:** [date] **Next review:** [date, at most a year away]
@@ -30,6 +32,8 @@ Everyone who works for or with [organization name], on any device, whenever the 
 *"Allowed for" says which work the tool may be used on, such as "internal only" or "internal and client work". Take it from the inventory's "Used for" column. Section 5 refers to it.*
 
 Anything not on this list needs the owner's approval before you use it for work.
+
+**Already in use, not yet decided.** If you already use an AI tool for work and it is not on this list, tell the owner this week. You may go on using it for up to 30 days from the day the owner lists it, while the owner decides. If there is no decision by then, stop. Two uses stop at once: putting client, customer or regulated information into a personal account or a plan that trains on it, and letting a tool send, post, change or delete things by itself.
 
 ## 5. What information may go into AI tools (Level 1)
 
