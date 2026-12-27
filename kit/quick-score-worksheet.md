@@ -101,7 +101,7 @@ Rating: ______ Evidence: ____________________
 
 ## Follow-up questions
 
-Answer every follow-up whose trigger applies. Its ratings count toward the tier just like the seven.
+Answer every follow-up whose trigger applies. Its ratings count toward the tier just like the seven. For one that does not apply, write "Not needed"; do not leave it blank.
 
 **If question 1 is High or Severe, or the tool answers people outside your organization directly**, check for the "lethal trifecta": sensitive data, plus content from outside, plus a way to send data out.
 
@@ -129,7 +129,7 @@ If question 1 is High or above, it reads outside content (Medium or above) **and
 
 *Why images count:* an answer that loads an image from a web address can send data out inside that address, without anyone clicking anything.
 
-A row does not apply when the tool cannot do that thing at all, shown by the vendor's documentation of the feature **and** a test you record: for remote images, ask the tool to show an image from a web address you control and keep a screenshot of the result. A leg counts as broken only when **every** row in the table that applies to the tool is closed for that leg (for example, browsing off but remote images still shown leaves a way out), and you can point to the setting or the vendor's terms for each. "We don't really use that feature" does not break it; if nobody can confirm, treat the leg as present and mark the tier provisional.
+A row does not apply when the tool cannot do that thing at all, shown by the vendor's documentation of the feature **and** a test you record: for remote images, ask the tool to show an image from a web address you control and keep a screenshot of the result. A leg counts as broken only when **every** row in the table that applies to the tool is closed for that leg (for example, browsing off but remote images still shown leaves a way out), and you can point to the setting or the vendor's terms for each. "We don't really use that feature" does not break it; if nobody can confirm, treat the leg as present and mark the tier provisional ("Applies (u)" in the inventory).
 
 **If your plan has no setting for a path, the path is present.** Your options are a plan that has the setting, a narrower use (for example, no client material, which brings question 1 down), or a written, time-limited exception.
 
@@ -162,7 +162,7 @@ A row does not apply when the tool cannot do that thing at all, shown by the ven
 
 ## Result
 
-**Tier:** ______ This is the worst of every rating above, follow-ups included, or Severe if the lethal trifecta applies. It is provisional if any answer was unknown.
+**Tier:** ______ This is the worst of every rating above, follow-ups included, or Severe if the lethal trifecta applies. It is provisional if any answer was unknown. A skipped question is not a Low: until every question that applies has an answer, the result is "Incomplete", unless one answer is already Severe.
 
 **If a condition lowers a rating** (for example, switching off automatic sharing), re-score with the condition and write both tiers: "Severe as first set up; High with automatic sharing off". The decision holds only while the condition does.
 

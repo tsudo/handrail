@@ -214,6 +214,55 @@ def fault_user_inventory(repo):
     return ["--records", str(own)]
 
 
+def edit_inventory(repo, changes):
+    import csv
+    p = repo / "examples/consulting-practice/inventory.csv"
+    with open(p, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    row = next(r for r in rows[1:] if r[0] == "CP-02")
+    for col, value in changes.items():
+        row[rows[0].index(col)] = value
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+
+
+def fault_blank_rating(repo):
+    edit_inventory(repo, {"Contract": ""})
+
+
+def fault_misspelled_rating(repo):
+    edit_inventory(repo, {"Contract": "Sever"})
+
+
+def fault_blank_trifecta(repo):
+    edit_inventory(repo, {"Trifecta": ""})
+
+
+def fault_unconfirmed_trifecta(repo):
+    edit_inventory(repo, {"Trifecta": "Broken (u)", "Provisional?": "Yes"})
+
+
+def fault_disclosure_not_needed(repo):
+    edit_inventory(repo, {"Audience": "High", "Disclosure": "Not needed"})
+
+
+def fault_spreadsheet(repo, old=b',"Incomplete",IF(', new=b',"Low",IF('):
+    import zipfile
+    p = repo / "kit/inventory.xlsx"
+    with zipfile.ZipFile(p) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    name = next(n for n in parts if n.startswith("xl/worksheets/") and b"<f>" in parts[n])
+    assert old in parts[name], old
+    parts[name] = parts[name].replace(old, new, 1)
+    with zipfile.ZipFile(p, "w") as z:
+        for n, data in parts.items():
+            z.writestr(n, data)
+
+
+def fault_dropdown(repo):
+    fault_spreadsheet(repo, b'showErrorMessage="1"', b'showErrorMessage="0"')
+
+
 def fault_architecture(repo):
     edit(repo / "examples/saas-company/coding-assistant.record.md", "architecture: human_facing_llm", "architecture: chatbot")
 
@@ -295,6 +344,13 @@ FAULTS = [
     ("E-RECORD-TIER", fault_understated),
     ("E-RECORD-TIER", fault_ceiling),
     ("E-RECORD-TIER", fault_user_inventory),
+    ("E-RECORD-TIER", fault_blank_rating),
+    ("E-RECORD-TIER", fault_misspelled_rating),
+    ("E-RECORD-TIER", fault_blank_trifecta),
+    ("E-RECORD-TIER", fault_unconfirmed_trifecta),
+    ("E-RECORD-TIER", fault_disclosure_not_needed),
+    ("E-SPREADSHEET", fault_spreadsheet),
+    ("E-SPREADSHEET", fault_dropdown),
     ("E-RECORD-FLAGS", fault_architecture),
     ("E-RECORD-ROUTE", fault_route_gap),
     ("E-RECORD-ROUTE", fault_route_path),

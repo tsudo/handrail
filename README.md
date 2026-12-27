@@ -16,6 +16,8 @@ At its core is the **Three Surfaces** model. Every use of AI touches three surfa
 | Preparing for an ISO/IEC 42001 audit | [What Level 2 evidences](docs/what-level-2-evidences.md) | An honest map of what Level 2 covers and what Level 3 adds (Level 3 is planned) |
 | Mapping AI controls to SOC 2, ISO/IEC 42001, NIST or the EU AI Act | [Master crosswalk](docs/crosswalk.md) ([spreadsheet](kit/crosswalk.xlsx)) | Every control with its framework references; the spreadsheet covers eight frameworks and filters by any of them |
 
+To get the files, [download everything as one zip](https://github.com/tsudo/handrail/archive/refs/heads/main.zip), unzip it and open the `kit` folder. You do not need a GitHub account.
+
 No software is required. Every template is a Markdown file or a spreadsheet; the inventory and register spreadsheets have drop-down lists and work out tiers for you. An optional skill plugin for Claude helps you score tools and draft documents.
 
 ## What is in the repository
@@ -53,7 +55,7 @@ python tools/check
 
 | Path | Licence |
 | --- | --- |
-| `README.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/`, `docs/`, `kit/`, `docs/`, `examples/` (except the rows below) | [CC-BY-4.0](LICENSE) |
+| `README.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/`, `kit/`, `examples/` (except the rows below) | [CC-BY-4.0](LICENSE) |
 | `data/`, `plugin/`, `tools/`, `.github/` | [Apache-2.0](LICENSE-code) |
 | `kit/assessment-record.md`, `kit/intake-form.md` (modified from the workbook's skill and intake form) | [Apache-2.0](LICENSE-code) |
 | `examples/expected-tiers.yaml` (a test fixture `tools/check` reads) | [Apache-2.0](LICENSE-code) |
