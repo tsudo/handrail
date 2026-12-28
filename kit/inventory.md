@@ -14,11 +14,11 @@ One row per AI tool, per purpose. This is where the quick-score ratings and the 
 - **ID:** any short label that stays with the row, such as AI-01.
 - **Sensitivity to Function:** the seven quick-score ratings (Low, Medium, High or Severe). Write "(u)" after any rating that rests on an unknown answer.
 - **Autonomy, Reversibility, Outside content, Disclosure:** the follow-up ratings from the [worksheet](quick-score-worksheet.md). Write "Not needed" when the follow-up does not apply; a blank means nobody has answered yet. Outside content and Trifecta always apply when Sensitivity or Audience is High or Severe, Disclosure when Audience is, and Autonomy and Reversibility when Function is or the tool is an agent.
-- **Trifecta:** "Applies", "Applies (u)" when nobody can confirm that it does not, "Broken" (and the setting that breaks it in Conditions), or "No" (and the leg that is absent in Conditions, such as "no way out").
+- **Trifecta:** "Applies", "Applies (u)" when nobody can confirm that it does not, "Broken" (and the setting that breaks it in Conditions), or "No" (and the leg that is absent in Conditions, such as "no way out"). When Sensitivity and Audience are both Low or Medium the check does not apply: pick "No" and leave Conditions as it is. "Not needed" is not a choice in this column. The spreadsheet has one more column, Reminder, which asks for the setting or the missing leg while Conditions is empty. It never changes the tier.
 - **Tier:** the worst of every rating in the row, or Severe if the trifecta applies. Until every question is answered, write "Incomplete", not a tier; one Severe answer is enough to make it Severe. The [glossary](../docs/glossary.md) explains the lethal trifecta.
 - **Provisional?:** "Yes" if any answer is unknown or missing.
 - **Tier as first set up:** fill this only when a condition lowered the tier, so the row shows both.
-- **Owner's decision:** Allow, Allow with conditions, Banned, or Exception. High tiers are "ask first": the owner decides in writing before anyone uses the tool.
+- **Owner's decision:** Allow, Allow with conditions, Banned, or Exception. Blank means already in use and not yet decided; put the date 30 days from listing in Next review (see [Level 1](../docs/level-1.md), Step 5). High tiers are "ask first": the owner decides in writing before anyone uses the tool.
 - **Next review:** a year for Low and Medium; six months for High; three months for a Severe exception. The policy uses the same dates.
 
 <!-- licence-footer -->

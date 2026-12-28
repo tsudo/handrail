@@ -1,6 +1,31 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.1.0 (27 December 2026)
+
+Easier to start for a small business, and easier to connect for a mid-size organization. **No rating, tier or rule changed.** A list you have already filled in keeps every tier it had.
+
+For a small business:
+
+- A "Do this today" box opens the README and Level 1: five lines, including which Severe use to deal with first.
+- The policy, incident card and staff briefing are Word files in `kit/word/`, with the gaps to fill in yellow. They are made from the Markdown by `tools/make-word`, and GitHub fails the check if they fall out of step.
+- Tools people already use, and nobody has decided on, get 30 days, as they already did at Level 2. Client or regulated data in personal accounts or in plans that train on it stops at once, and so does anything that acts by itself. This is in Level 1 and the policy template.
+- `kit/vendor-email.md`: a ready email that asks a vendor the five questions.
+- A second Level 1 example: an invented four-person property management office.
+
+For a mid-size organization:
+
+- `kit/board-report.md`: a one-page quarterly report, filled from the AI register.
+- `kit/questionnaire-answers.md`: answers to customers' AI questions to write once and reuse, each with the document behind it.
+- `docs/where-handrail-plugs-in.md`: how Handrail connects to a risk list, a vendor process and an incident plan, and the least to have if there are none.
+
+Corrected:
+
+- **OWASP numbers now follow the 2026 list for LLM applications.** Eight of the ten numbers changed, and "System Prompt Leakage" became the wider "Hidden Context Exposure". Updated in the crosswalk data, page and spreadsheet, the plugin copy and three example records. If you copied LLM numbers into your own records, check them against the new list.
+- `docs/laws-and-dates.md`: a short table of AI laws with their dates, official links and the day each was checked. The EU AI Act was amended in July 2026: its main duties for high-risk uses now start on 2 December 2027 and 2 August 2028. The crosswalk now cites Article 4a where it cited Article 10(5), which was deleted, and describes the new wording of Article 4.
+- The inventory spreadsheets have a Reminder column. It asks you to name the setting that breaks the trifecta, or the part that is missing, and never changes the tier. The instructions now say what to pick when the trifecta check does not apply: "No".
+- More tests for the inventory rules. One old test passed even without the rule it was meant to test; it now fails when that rule is removed.
+
+## 2.0.0 (released 27 December 2026)
 
 First public release of Handrail, built on the Three Surfaces model.
 

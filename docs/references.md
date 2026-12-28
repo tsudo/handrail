@@ -19,7 +19,7 @@ Handrail is a starting point, not a replacement for the frameworks auditors and 
 | How do AI tools actually get attacked? | OWASP Top 10 for LLM Applications; MITRE ATLAS |
 | What goes wrong with AI agents specifically? | OWASP Top 10 for Agentic Applications; OWASP Agentic AI Threats and Mitigations; CSA MAESTRO |
 | Which controls should a tool have? | AI Security Risk Workbook; CSA AI Controls Matrix |
-| What does the law require? | EU AI Act (if you have EU users); your sector's regulator |
+| What does the law require? | [Laws and dates](laws-and-dates.md); your sector's regulator |
 | What has gone wrong elsewhere? | AI Incident Database; MIT AI Risk Repository |
 
 ## The references
@@ -34,13 +34,13 @@ Handrail is a starting point, not a replacement for the frameworks auditors and 
 | [NIST AI RMF Playbook](https://airc.nist.gov/airmf-resources/playbook/) | US NIST | Free; JSON, CSV, Excel, PDF | Suggested actions and documentation for every subcategory | The most practical free read for a Level 2 team |
 | [NIST AI 600-1, Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | US NIST | Free | The AI RMF applied to generative AI, with 12 named risks | Background for chat assistants and content tools |
 | [NIST crosswalks](https://airc.nist.gov/airmf-resources/crosswalks/) | US NIST | Free | Maps from the AI RMF to ISO 42001, ISO 42005, the EU AI Act and others | Use the ISO 42001 crosswalk to move from Level 2 to Level 3. Built against draft ISO versions; check numbers against the published standard |
-| [EU AI Act, Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | European Union | Free | Law. Obligations depend on whether you build or deploy AI and the risk class | The EU trigger adds a role and obligation check |
+| [EU AI Act, Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | European Union | Free | Law. Obligations depend on whether you build or deploy AI and the risk class | The EU trigger adds a role and obligation check. It was amended in July 2026; see [laws and dates](laws-and-dates.md) |
 
 ### Threats and attacks
 
 | Reference | Publisher | Cost | What it is | How Handrail uses it |
 | --- | --- | --- | --- | --- |
-| [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) | OWASP GenAI Security Project | Free | The ten most common ways LLM applications fail, such as prompt injection and sensitive data disclosure | The untrusted-input question and the lethal trifecta rule come from this |
+| [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) | OWASP GenAI Security Project | Free | The ten most common ways LLM applications fail, such as prompt injection and sensitive data disclosure | The untrusted-input question and the lethal trifecta rule come from this. The crosswalk uses the 2026 numbers; the 2025 list numbered eight of the ten differently |
 | [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | OWASP GenAI Security Project | Free | The ten most common agent failures (ASI01 to ASI10), such as goal hijack and tool misuse | Listed on every record for an agentic tool |
 | [OWASP Agentic AI: Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/) | OWASP GenAI Security Project | Free | A threat taxonomy for agents with mitigations | Depth behind the agent threat model |
 | [OWASP AI Exchange](https://owaspai.org/) | OWASP | Free | A large, living guide to AI security threats and controls | Look things up here when a Top 10 entry is not enough |

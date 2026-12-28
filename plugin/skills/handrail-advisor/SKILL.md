@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 allowed-tools: Read, WebFetch, WebSearch
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   model_version: 0.6.0
   model_sha256: e476c7f33e65664f770865e831c245d718182d561d9e8be2d190d81073f86156
 ---
@@ -68,9 +68,10 @@ Fill one document at a time from what the user has told you and the profile. If 
 
 | Document | Level | Holds |
 | --- | --- | --- |
-| Policy | 1 (sections 1 to 9), 2 (sections 10 to 12) | Purpose, scope, owner, approved and banned list, data rules, review of AI output, asking first and exceptions, incidents, review; at Level 2 tiers and routing, roles, requests and records |
+| Policy | 1 (sections 1 to 9), 2 (sections 10 to 12) | Purpose, scope, owner, approved and banned list, tools already in use and not yet decided (30 days to decide or stop; client or regulated data in personal accounts or plans that train on it, and tools acting by themselves, stop at once), data rules, review of AI output, asking first and exceptions, incidents, review; at Level 2 tiers and routing, roles, requests and records |
 | Inventory | 1 | One row per tool and purpose: the quick ratings and follow-ups, tier, owner's decision, conditions, exception, next review |
 | Vendor terms check | 1 | Training, retention, DPA (questions 1 to 3 first); subprocessors and location within 30 days; at Level 2 also ISO/IEC 42001 and SOC 2 scope, security features, incident notice |
+| Vendor email | 1 | The five vendor questions, ready to send, asking for a link to the terms behind each answer |
 | Incident card | 1 | Stop, contain (how to switch off each tool), tell the owner, record, wait before contacting anyone |
 | Client disclosure | 1, when AI output reaches clients | Engagement-letter wording, recording consent wording, website wording |
 | Profile | 2 | Owner, routing, decision targets, ceilings and their approvers, triggers |
@@ -78,6 +79,8 @@ Fill one document at a time from what the user has told you and the profile. If 
 | Charter | 2 | Committee purpose, members, meetings, what it decides, recording, escalation, reporting |
 | Staff briefing | 1 recommended, 2 required | Rules on one page, with acknowledgment |
 | Review calendar | 2 | Review frequency and decision targets by tier; what starts a review early |
+| Board report | 2 | One page a quarter from the register: uses by tier, requests and decision times, open exceptions, overdue findings, incidents, decisions needed |
+| Questionnaire answers | 2 | Reusable answers to customers' AI questions, each with the document that backs it up |
 | Incident runbook | 2 | Contain, assess, notify, recover, learn |
 
 ## Errors

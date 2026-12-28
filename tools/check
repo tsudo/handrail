@@ -23,9 +23,11 @@ named error code:
   E-CATALOG          functions.yaml or controls.yaml is malformed or inconsistent
   E-ID-PROVENANCE    a control or function is not in the derivation source and lacks the TS- prefix
   E-CROSSWALK        a crosswalk entry breaks the citation rules (CSA and SOC 2 bare IDs only, etc.)
+                     or uses an OWASP LLM number that does not match its 2026 name
   E-PLUGIN-COPY      a skill's bundled file differs from its source, a file or NOTICE is missing,
                      or SKILL.md pins a model version or SHA-256 that does not match data/model.yaml
-  E-TEMPLATE         a template's rubric block disagrees with model.yaml
+  E-TEMPLATE         a template's rubric block disagrees with model.yaml, or the "Do this today" lines
+                     differ between the README and Level 1
   E-RECORD-TIER      a record's scores or tier are incomplete or invalid, the tier is not the worst
                      rating, or the lethal trifecta is present in the scores without Severe or a
                      broken leg
@@ -134,6 +136,13 @@ for fid, f in functions.items():
         err("E-ID-PROVENANCE", f"function {fid} is not in the derivation source and has no ts- prefix")
 
 # ---- crosswalks ----------------------------------------------------------------
+# https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, checked 27 December 2026.
+OWASP_LLM_2026 = {
+    "LLM01": "Prompt Injection", "LLM02": "Sensitive Information Disclosure", "LLM03": "Excessive Agency",
+    "LLM04": "Supply Chain", "LLM05": "Data and Model Poisoning", "LLM06": "Unbounded Consumption",
+    "LLM07": "Misinformation", "LLM08": "Hidden Context Exposure", "LLM09": "Vector and Embedding Weaknesses",
+    "LLM10": "Improper Output Handling",
+}
 BARE = {
     "csa-aicm.yaml": re.compile(r"^[A-Z&]{2,4}-\d{2}(\.\d+)?$"),
     "soc2.yaml": re.compile(r"^(CC\d\.\d+|A1\.\d|C1\.\d|PI1\.\d|P\d\.\d)$"),
@@ -151,6 +160,8 @@ for path in sorted((ROOT / "data/crosswalks").glob("*.yaml")):
             for e in entries or []:
                 if set(e) != {"id", "name"} or len(e["name"].split()) > 5:
                     err("E-CROSSWALK", f"owasp.yaml: {cid} entry {e} must be an ID with a short name only")
+                elif e["id"].startswith("LLM") and OWASP_LLM_2026.get(e["id"]) != e["name"]:
+                    err("E-CROSSWALK", f"owasp.yaml: {cid} entry {e} is not in the 2026 list")
         if path.name == "iso42001.yaml":
             for e in entries or []:
                 if set(e) != {"ref", "title"} or len(e["title"]) > 80:
@@ -200,6 +211,11 @@ for path in sorted(ROOT.glob("kit/**/*.md")) + sorted(ROOT.glob("docs/*.md")):
         for lvl, txt in subq[qid]["levels"].items():
             if found.get(lvl) != norm(txt):
                 err("E-TEMPLATE", f"{path.relative_to(ROOT)}: {qid} {lvl} text differs from model.yaml")
+
+TODAY = re.compile(r"<!-- today -->(.*?)<!-- /today -->", re.S)
+today = [TODAY.findall((ROOT / f).read_text(encoding="utf-8")) for f in ("README.md", "docs/level-1.md")]
+if len(today[0]) != 1 or today[0] != today[1]:
+    err("E-TEMPLATE", "the 'Do this today' lines must be the same in README.md and docs/level-1.md")
 
 # ---- records ---------------------------------------------------------------------
 FRONT = re.compile(r"^---\n(.*?)\n---\n", re.S)
@@ -435,7 +451,7 @@ for rid in expected:
         err("E-EXPECTED", f"expected tier for {rid} has no record")
 
 # ---- spreadsheets ----------------------------------------------------------------
-# The formulas are compared as text; a change to the rule is made here and in all three files.
+# The formulas are compared as text; a change to the rule is made here and in all four files.
 TIER_FORMULA = (
     'IF(COUNTA(B#:Q#)=0,"",IF(OR(LEFT(Q#,7)="Applies",ISNUMBER(SEARCH("(u)",Q#)),COUNTIF(F#:P#,"Severe")+COUNTIF(F#'
     ':P#,"Severe (u)")>0),"Severe",IF(OR(COUNTA(F#:P#)>SUMPRODUCT(COUNTIF(F#:P#,{"Low","Medium","High","Severe","Lo'
@@ -451,10 +467,17 @@ PROVISIONAL_FORMULA = (
     ',COUNTIF(M#:N#,"Not needed")>0),AND(OR(OR(LEFT(F#,4)="High",LEFT(F#,6)="Severe"),OR(LEFT(I#,4)="High",LEFT(I#,'
     '6)="Severe")),OR(O#="Not needed",Q#="")),AND(OR(LEFT(I#,4)="High",LEFT(I#,6)="Severe"),P#="Not needed")),"Yes"'
     ',"No"))')
+# A note only: nothing else in the sheet reads this column.
+REMINDER_FORMULA = (
+    'IF(LEN(TRIM(V#))>0,"",IF(Q#="Broken","Name the setting that breaks the trifecta in Conditions",IF(AND(Q#="No",OR('
+    'LEFT(F#,4)="High",LEFT(F#,6)="Severe",LEFT(I#,4)="High",LEFT(I#,6)="Severe")),"Say in Conditions which part of the'
+    ' trifecta is missing","")))')
 SHEETS = {"kit/inventory.xlsx": "Inventory", "kit/ai-register.xlsx": "Inventory (Level 1)",
-          "examples/consulting-practice/inventory.xlsx": "Inventory"}
+          "examples/consulting-practice/inventory.xlsx": "Inventory",
+          "examples/property-office/inventory.xlsx": "Inventory"}
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+FORMULAS = (("R", TIER_FORMULA), ("S", PROVISIONAL_FORMULA), ("Y", REMINDER_FORMULA))
 for rel, wanted in SHEETS.items():
     if not (ROOT / rel).exists():
         err("E-SPREADSHEET", f"{rel} is missing")
@@ -469,7 +492,7 @@ for rel, wanted in SHEETS.items():
         err("E-SPREADSHEET", f"{rel} has no sheet named {wanted}")
         continue
     held = {c.get("r"): c.findtext("m:f", "", NS) for c in pages[wanted].iterfind(".//m:c", NS)}
-    wrong = [f"{col}{r}" for r in range(3, 203) for col, want in (("R", TIER_FORMULA), ("S", PROVISIONAL_FORMULA))
+    wrong = [f"{col}{r}" for r in range(3, 203) for col, want in FORMULAS
              if held.get(f"{col}{r}") != want.replace("#", str(r))]
     if wrong:
         err("E-SPREADSHEET", f"{rel}: {len(wrong)} cell(s) do not hold the current formula, the first is {wrong[0]}")

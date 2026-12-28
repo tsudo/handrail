@@ -6,6 +6,9 @@
 # Modified from the AI Security Risk Workbook v3.0 by Jason Robbins
 # (https://github.com/jasonmichaelrobbins-arch/-ai-security-governance-workbook, commit b775ec31a34e7788bb5b75fc55111d5a51d991b2).
 # Changes: article references kept; descriptions dropped; one-line summaries in eu-ai-act-articles are written for this project.
+# On 2026-12-27 checked against the consolidated text of 27 July 2026, as
+# amended by Regulation (EU) 2026/1744: Art. 10(5) was deleted and its content
+# moved to the new Art. 4a, and the Art. 4 summary follows the new wording.
 #
 # Identifiers such as POS-01 and NHI-07 are the workbook's identifiers, kept
 # for traceability. They are not a published industry standard. Three
@@ -126,7 +129,7 @@ by_control:
   - Art. 10
   - Art. 26
   DAT-02:
-  - Art. 10(5)
+  - Art. 4a(1)
   - Art. 26(9)
   DAT-03:
   - Art. 10(2)
@@ -135,9 +138,9 @@ by_control:
   - Art. 15(5)
   DAT-05:
   - Art. 15(5)
-  - Art. 10(5)
+  - Art. 4a(1)
   DAT-06:
-  - Art. 10(5)(b)
+  - Art. 4a(1)(b)
   - Art. 12
   DAT-07:
   - Art. 12
@@ -203,7 +206,7 @@ by_control:
   - Art. 11
   - Art. 53(1)(c)
   SUP-05:
-  - Art. 10(5)
+  - Art. 4a(1)
   SUP-06:
   - Art. 15(5)
   - Art. 17
@@ -238,8 +241,10 @@ by_control:
   - Art. 19
 articles:
   '3': Definitions used throughout the Act, including what counts as a substantial modification
-  '4': Organizations that provide or deploy AI make sure their staff have enough AI literacy for the systems
-    they use
+  '4': Organizations that provide or deploy AI take measures to support the AI literacy of the staff who
+    work with it
+  4a: Special categories of personal data may be used to find and correct bias only when strictly necessary
+    and with set safeguards
   '5': Lists AI practices that are banned outright
   '6': Sets out when an AI system counts as high-risk
   '9': High-risk providers run a documented risk management process across the system's life
