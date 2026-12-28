@@ -10,6 +10,8 @@
     "displayName": "Handrail",
     "shortDescription": "Score AI tools on the Three Surfaces model and set up an AI governance program.",
     "developerName": "Keith Crawford",
-    "category": "Security"
+    "category": "Security",
+    "composerIcon": "./assets/icon-small.png",
+    "logo": "./assets/icon.png"
   }
 }
