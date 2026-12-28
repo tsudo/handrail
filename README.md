@@ -1,3 +1,5 @@
+<img src="brand/icon.svg" width="96" height="96" alt="Handrail logo: white stairs with an amber handrail on a teal square">
+
 # Handrail
 
 **Guardrails stop you. A handrail helps you climb.**
