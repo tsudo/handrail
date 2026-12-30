@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Do you use AI, and where? | [We use AI for [purposes]. Every use is listed in our AI register with an owner and a risk tier.] | [AI register](ai-register.xlsx), Register sheet |
 | Do you have an AI policy? | [Yes. It was approved on [date] by [role] and is reviewed every year.] | [AI use policy](policy.md) |
-| Who is accountable for AI? | [Our [role] runs the program. High-risk uses are decided by [the committee].] | [Roles sheet](roles.md); [charter](charter.md) |
+| Who is accountable for AI? | [Our [role] runs the program. High-risk uses are decided by [the committee or a named senior person].] | [Roles sheet](roles.md); [charter](charter.md) |
 | Is our data used to train AI models? | [No. Every tool that handles customer data is on terms that rule it out.] | [Vendor terms check](vendor-terms-check.md), question 1, for each tool that handles customer data |
 | Which AI vendors receive our data, and where is it stored? | [List each vendor, what it receives and the location.] | Vendor terms check, questions 4 and 5 |
 | How do you assess AI risk? | [Each use is rated on fourteen questions about data, people and capability. The worst rating sets the tier, and the tier sets who decides.] | [Assessment record](assessment-record.md) for each use |

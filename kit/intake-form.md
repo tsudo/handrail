@@ -20,7 +20,7 @@
 
 | Question | Answer (pick the closest) |
 | --- | --- |
-| What is the most sensitive information that will go in? | Public / Internal / Confidential (client, customer, strategy, code) / Regulated (health, payment, government IDs, minors) / Not sure |
+| What is the most sensitive information that will go in? | Public / Internal / Confidential (client, customer, strategy, code) / Regulated (health, payment, government IDs, export-controlled, minors) / Not sure |
 | Who sees what it produces before anyone on our side reviews it? | Just me / my team / the whole company / clients or customers / the public / Not sure |
 | Will people act on its output without checking it? | No, always checked / sometimes / usually / it makes the decision itself / Not sure |
 | Can it send, post, change or delete anything? | No / with someone approving each action / on its own / Not sure |

@@ -32,7 +32,9 @@ changed:
     plugin/skills/*/data/. The same level wording and routing roles appear
     in kit/scoring-rubric.md, kit/quick-score-worksheet.md and
     docs/level-1.md (inside the blocks marked <!-- rubric: ... -->),
-    kit/policy.md section 10, kit/profile.yaml, examples/saas-company/
+    kit/policy.md section 10, kit/profile.yaml, section 2 of
+    kit/roles-and-profile.md and kit/roles-and-profile-example.md (and
+    their Word files), examples/saas-company/
     profile.yaml and plugin/skills/handrail-advisor/data/profile.yaml;
     that wording remains Apache-2.0 within those files
   - control names and identifiers, and function identifiers, used in

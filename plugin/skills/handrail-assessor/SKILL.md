@@ -12,9 +12,9 @@ description: >
 license: Apache-2.0
 allowed-tools: Read, WebFetch, WebSearch
 metadata:
-  version: 2.1.0
-  model_version: 0.6.0
-  model_sha256: e476c7f33e65664f770865e831c245d718182d561d9e8be2d190d81073f86156
+  version: 2.2.0
+  model_version: 0.7.0
+  model_sha256: e806d1db76527d252dcbd288f0fcadc78b15752b7f3519192a74ff1fe7504c59
   upstream_version: "AI Security Risk Workbook v3.0 (b775ec3)"
 ---
 

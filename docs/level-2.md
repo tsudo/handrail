@@ -6,9 +6,9 @@ The worked example is a [SaaS company](../examples/saas-company/README.md) asses
 
 ## Step 1: Set up the program (one to two weeks, mostly waiting for people)
 
-1. Fill the [roles sheet](../kit/roles.md) with names. Decide who approves at each tier.
+1. Fill the [roles sheet](../kit/roles.md) with names. Decide who approves at each tier. If you would rather fill in a Word file, the [roles and profile form](../kit/word/roles-and-profile.docx) covers this item and the next; there is a [filled example](../kit/word/roles-and-profile-example.docx) for a company with no security chief and no committee.
 2. Write your [organization profile](../kit/profile.yaml): program owner, who decides and accepts risk at each tier, decision targets, ceilings and the triggers from Step 2. Ceilings only tighten: set one stricter than the default to make it a control. The assessor skill reads this file; the [SaaS example's profile](../examples/saas-company/profile.yaml) shows one filled in.
-3. If High decisions go to a committee, adopt the [charter](../kit/charter.md).
+3. If High decisions go to a committee, adopt the [charter](../kit/charter.md). If you have no committee, name one senior person who neither asked for the tool nor accepts its risk, and a backup; the charter says which sections to keep.
 4. Complete the Level 2 sections of the [policy](../kit/policy.md): tiers, routing and decision targets, matching the profile.
 5. Set up the [AI register](../kit/ai-register.xlsx). Move your Level 1 inventory into its first sheet.
 6. Publish the [intake form](../kit/intake-form.md) and the [staff briefing](../kit/staff-briefing.md), and record acknowledgments on the register's Acknowledgments sheet.
@@ -23,7 +23,7 @@ The definitions are in `triggers` in [data/model.yaml](../data/model.yaml). Reco
 | HIGH | Any use case is rated High or Severe | Committee or senior decisions; quarterly reviews |
 | AGENT | Any use case is agentic | The agent threat model section of each record |
 | PEOPLE | AI output reaches customers, clients or the public, or informs decisions about people | Disclosure wording; an impact assessment for any use case with a People question High or above, or where the lethal trifecta applies |
-| REG | Restricted data (health, payment, government IDs, biometrics, data about minors, privileged material) reaches an AI tool | Stricter data rules in the policy; legal review; check the agreement each vendor needs, such as a BAA for health data |
+| REG | Restricted data (health, payment, government IDs, biometrics, export-controlled data, data about minors, privileged material) reaches an AI tool | Stricter data rules in the policy; legal review; check the agreement each vendor needs, such as a BAA for health data |
 | EU | AI is offered to or used on people in the EU | See "EU AI Act" below |
 
 ## Step 3: Assess each use case (two to four hours each)
@@ -44,7 +44,7 @@ The optional `handrail-assessor` skill in [plugin/](../plugin/README.md) can dra
 
 ## Step 4: Route and decide
 
-**Regulated data on the designed path.** If your organization runs a program for a kind of regulated data, such as PHI under HIPAA, declare it in your profile (`regulated_data_paths`). A use case whose only Severe rating is that data, with the lethal trifecta not applying, the required agreement in place, no training on the data, and every treatment control in `regulated_data_path` in [data/model.yaml](../data/model.yaml) Identified and confirmed in place by someone other than the requester, is approved on the designed path by the committee with the CISO, without an exception. The record keeps the tier Severe and sets `route: designed_path`. The [SaaS example](../examples/saas-company/README.md) shows one.
+**Regulated data on the designed path.** If your organization runs a program for a kind of regulated data, such as PHI under HIPAA, declare it in your profile (`regulated_data_paths`). A use case whose only Severe rating is that data, with the lethal trifecta not applying, the required agreement in place, no training on the data, and every treatment control in `regulated_data_path` in [data/model.yaml](../data/model.yaml) Identified and confirmed in place by someone other than the requester, is approved on the designed path by whoever decides High, with the CISO (chief information security officer: whoever answers for security in your organization), without an exception. The record keeps the tier Severe and sets `route: designed_path`. The [SaaS example](../examples/saas-company/README.md) shows one.
 
 The tier sends the record to the person or committee the policy names, with a decision target: 2, 5, 15 or 30 working days for Low, Medium, High and Severe. The approver completes the decision section. The program owner updates the register and opens any exception.
 

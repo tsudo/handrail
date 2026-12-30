@@ -5,10 +5,10 @@
 ## Do this today
 
 <!-- today -->
-1. **Write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
-2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it.
-3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. Switch that part off until you have looked at it.
-4. **Give every other tool already in use 30 days.** Name one person who decides. By day 30 each tool has a decision, or its use stops.
+1. **Name one person who decides which AI tools are allowed. Then write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
+2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it (the vendor uses what you type in to improve its AI).
+3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. If it answers your phone or messages, have a person or voicemail ready to take over first. Then switch that part off until you have looked at it.
+4. **Give every other tool already in use 30 days.** By day 30 each tool has a decision, or its use stops.
 5. **Tell everyone today** about lines 2 and 3, and who to ask before using a new tool.
 <!-- /today -->
 
@@ -16,7 +16,7 @@
 
 For small teams that buy AI tools rather than build them. You end up with four documents, five if anything AI produces reaches your clients.
 
-**Plan on about four hours for four tools, each used for one purpose.** The times below are for that. Each extra row (a tool used for a second purpose, or a fifth tool) adds about 30 minutes. Three things wait until within 30 days: the last two vendor questions (who else gets your data, and where it is stored), the switch-off steps on the incident card, and the staff briefing. None changes a rating.
+**Plan on about four hours for four tools, each used for one purpose.** The times below are for that. Each extra row (a tool used for a second purpose, or a fifth tool) adds about 30 minutes. Three things wait until within 30 days: the last two vendor questions (who else gets your data, and where it is stored), the switch-off steps on the incident card, and the full staff briefing (a short message is enough for line 5 today). None changes a rating.
 
 Two filled-in versions are there if you want to see one: a [four-person property management office](../examples/property-office/README.md) and a [five-person consulting practice](../examples/consulting-practice/README.md). Unfamiliar words are in the [glossary](glossary.md).
 
@@ -35,7 +35,7 @@ Two filled-in versions are there if you want to see one: a [four-person property
 
 ## Step 1: Name the owner
 
-Pick one person who decides whether an AI tool is allowed and on what terms, and a backup. Write both names in section 3 of the [policy](../kit/policy.md).
+Pick one person who decides whether an AI tool is allowed and on what terms, and a backup. Write both names in section 3 of the policy ([Word file](../kit/word/ai-use-policy-level-1.docx), [Markdown](../kit/policy.md)).
 
 ## Step 2: List every AI tool
 
@@ -59,7 +59,7 @@ Use the [quick-score worksheet](../kit/quick-score-worksheet.md): seven question
 - **Low:** Public information only.
 - **Medium:** Internal business information that is not sensitive.
 - **High:** Confidential information such as strategy, proprietary code, or customer and employee personal data held under contract.
-- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, data about minors, or privileged client material.
+- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, export-controlled data, data about minors, or privileged client material.
 <!-- /rubric -->
 
 *Above: the first question, as an example. Client material under an NDA is Confidential, so a tool that handles it starts at High on this question.*

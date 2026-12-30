@@ -22,10 +22,10 @@
 #   - Level 2 reads functions.yaml and controls.yaml, derived from the same
 #     workbook with Robbins' IDs.
 
-schema_version: "0.6.0"
+schema_version: "0.7.0"
 model: three-surfaces
 status: draft
-updated: "2026-10-22"
+updated: "2026-12-28"
 
 # ---------------------------------------------------------------------------
 # Rating scale
@@ -107,7 +107,7 @@ surfaces:
           low: Public information only.
           medium: Internal business information that is not sensitive.
           high: Confidential information such as strategy, proprietary code, or customer and employee personal data held under contract.
-          severe: Regulated information such as health data, payment or financial account data, government IDs, biometrics, data about minors, or privileged client material.
+          severe: Regulated information such as health data, payment or financial account data, government IDs, biometrics, export-controlled data, data about minors, or privileged client material.
 
       - id: persistence
         label: Retention and training
@@ -542,6 +542,9 @@ ceilings:
 # The overall rating is the tier. Routing differs by program level so a
 # five-person firm is not told to convene a committee. Decision targets are
 # working days from a complete request; the organization profile overrides them.
+# When one person decides High, a named backup who passes the same test decides
+# if that person has a conflict or is away. HR or legal also reviews when a wrong result
+# could affect a person's money, job or legal position.
 tiers:
   - id: low
     label: Low
@@ -559,18 +562,18 @@ tiers:
     label: High
     decide_within_days: 15
     level_1: {decision: ask_first, decided_by: AI owner with written reasons,     review: every six months}
-    level_2: {decision: approve,   decided_by: AI governance committee,           accepts_risk: Business unit head, review: quarterly}
-    level_3: {decision: approve,   decided_by: AI governance committee,           accepts_risk: Business unit head, review: quarterly}
+    level_2: {decision: approve,   decided_by: "AI governance committee, or one named senior person who neither asked for the tool nor accepts its risk, with a written security review", accepts_risk: Business unit head, review: quarterly}
+    level_3: {decision: approve,   decided_by: "AI governance committee, or one named senior person who neither asked for the tool nor accepts its risk, with a written security review", accepts_risk: Business unit head, review: quarterly}
   - id: severe
     label: Severe
     decide_within_days: 30
     level_1: {decision: ban_unless_exception, decided_by: Firm owner,             review: quarterly}
-    level_2: {decision: exception_only, decided_by: CISO and committee with an executive sponsor, accepts_risk: Named executive, review: monthly}
-    level_3: {decision: exception_only, decided_by: CISO and committee with an executive sponsor, accepts_risk: Named executive, review: monthly}
+    level_2: {decision: exception_only, decided_by: "CISO and whoever decides High, with an executive sponsor", accepts_risk: Named executive, review: monthly}
+    level_3: {decision: exception_only, decided_by: "CISO and whoever decides High, with an executive sponsor", accepts_risk: Named executive, review: monthly}
     designed_path:
       level_1: {decision: allow_with_conditions, decided_by: Firm owner, review: quarterly}
-      level_2: {decision: approve_on_designed_path, decided_by: AI governance committee with the CISO, accepts_risk: Business unit head, review: quarterly}
-      level_3: {decision: approve_on_designed_path, decided_by: AI governance committee with the CISO, accepts_risk: Business unit head, review: quarterly}
+      level_2: {decision: approve_on_designed_path, decided_by: "Whoever decides High, with the CISO", accepts_risk: Business unit head, review: quarterly}
+      level_3: {decision: approve_on_designed_path, decided_by: "Whoever decides High, with the CISO", accepts_risk: Business unit head, review: quarterly}
 
 # ---------------------------------------------------------------------------
 # Designed path for regulated data
@@ -673,7 +676,7 @@ required_controls:
 # kit/profile.yaml is the template. The assessor reads it; without one it uses
 # the defaults in this file and says so on the record.
 profile:
-  fields: [organization, level, program_owner, backup_owner, routing, ceilings, decision_targets, triggers, regulated_data_paths, approved_by, approved_on]
+  fields: [organization, level, program_owner, backup_owner, routing, ceilings, decision_targets, high_backup, triggers, regulated_data_paths, approved_by, approved_on]
   overrides: >-
     A profile may change routing roles and decision targets freely.
     Ceilings only tighten: a value stricter than the default applies; a

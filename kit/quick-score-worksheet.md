@@ -20,7 +20,7 @@ Rate the tool as it is set up for this purpose today, not as it could be set up.
 - **Low:** Public information only.
 - **Medium:** Internal business information that is not sensitive.
 - **High:** Confidential information such as strategy, proprietary code, or customer and employee personal data held under contract.
-- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, data about minors, or privileged client material.
+- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, export-controlled data, data about minors, or privileged client material.
 <!-- /rubric -->
 
 *If the rating depends on keeping something out, such as redacting account numbers or keeping client material out, write that into the Conditions column. Client financial statements, forecasts and deal material under an NDA are High. Account numbers, card numbers and government IDs are Severe. A notetaker that stores voiceprints to recognize speakers handles biometrics (Severe); one that takes names from the meeting invite does not.*
@@ -135,7 +135,7 @@ A row does not apply when the tool cannot do that thing at all, shown by the ven
 
 **If question 1 is below High** but the tool reads outside content and can put content outside, ask yourself whether question 1 is really right: check it against the examples in question 1. If nobody can confirm it, rate question 1 High and mark it provisional.
 
-**If question 7 is High or Severe, or the tool is an agent**, also rate:
+**If question 7 is High or Severe, or the tool is an agent**, also rate the two below. An agent carries out steps or acts without a person approving each action. A notetaker that only takes notes is not one; a notetaker that sends or shares them by itself is.
 
 <!-- rubric: capability.autonomy -->
 - **Low:** No autonomy. A person prompts each action.
