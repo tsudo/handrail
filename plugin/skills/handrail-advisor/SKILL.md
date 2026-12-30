@@ -9,9 +9,9 @@ description: >
   calendar and runbook). Use when someone asks to set up AI governance, write
   an AI policy, get covered on AI, or start an AI program.
 license: Apache-2.0
-allowed-tools: Read, WebFetch, WebSearch
+allowed-tools: WebSearch
 metadata:
-  version: 2.2.0
+  version: 2.2.1
   model_version: 0.7.0
   model_sha256: e806d1db76527d252dcbd288f0fcadc78b15752b7f3519192a74ff1fe7504c59
 ---
