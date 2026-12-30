@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1 (30 December 2026)
+
+- In Claude Code, your own permission settings now decide when the two skills may read files and open web pages. You may see more questions.
+
+No rating, tier or rule changed.
+
 ## 2.2.0 (30 December 2026)
 
 Fixes from a trial of the first steps. **No rating or tier changed.** One Level 2 routing rule did; see below.

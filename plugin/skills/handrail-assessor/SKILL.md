@@ -10,9 +10,9 @@ description: >
   approve or review an AI tool, copilot, notetaker, agent, AI feature or
   internal AI build.
 license: Apache-2.0
-allowed-tools: Read, WebFetch, WebSearch
+allowed-tools: WebSearch
 metadata:
-  version: 2.2.0
+  version: 2.2.1
   model_version: 0.7.0
   model_sha256: e806d1db76527d252dcbd288f0fcadc78b15752b7f3519192a74ff1fe7504c59
   upstream_version: "AI Security Risk Workbook v3.0 (b775ec3)"
