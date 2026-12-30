@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0 (30 December 2026)
+
+Fixes from a trial of the first steps. **No rating or tier changed.** One Level 2 routing rule did; see below.
+
+- The first steps come in one order everywhere: name who decides, list the tools, check the terms, then score. "Do this today" now says what "trains on it" means, and to have a person or voicemail ready before switching off a tool that answers the phone.
+- The README says Handrail covers AI only and where to start for the rest. Its download link goes to the latest release, not to work in progress.
+- `kit/word/roles-and-profile.docx`: the Level 2 roles and profile as one Word form, with a filled example for a 140-person manufacturer that has no security chief and no committee.
+- The inventory spreadsheets no longer send Level 1 users to the Level 2 rubric, and the policy names the right page for regulated data.
+- The README sends a growing company to Level 1 first, then Level 2.
+- Export-controlled data is named wherever regulated data is listed for scoring, as the model's own definition already did. No rating changed.
+- The charter says how it works when one person decides instead of a committee.
+- "CISO" and "export-controlled data" are explained.
+- The first steps say they suit any size, what to send today, and when a notetaker is an agent.
+
+**Routing changed at Level 2.** A High use may be decided by a committee, as before, or by one named senior person who neither asked for the tool nor accepts its risk, with a written security review. A backup decides when that person has a conflict or is away. HR or legal also reviews when people could be affected. The Severe and designed-path rows follow whoever decides High. An outside IT firm may review but not decide. If you have a committee, nothing changes in who decides.
+
 ## 2.1.0 (27 December 2026)
 
 Easier to start for a small business, and easier to connect for a mid-size organization. **No rating, tier or rule changed.** A list you have already filled in keeps every tier it had.
@@ -49,6 +65,8 @@ First public release of Handrail, built on the Three Surfaces model.
 Level 3 (an ISO/IEC 42001 management system) is planned.
 
 ## Model history
+
+- **0.7.0** (2026-12-28). The words for a Severe sensitivity rating name export-controlled data, which the definition of Restricted already covered. Any change to who decides is listed under release 2.2.0.
 
 - **0.6.0** (2026-10-22). Designed path for regulated data: an organization that declares a program for a kind of regulated data can approve a use case whose only Severe rating is that data, with fixed treatments in place, without an exception. The tier stays Severe.
 

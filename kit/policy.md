@@ -42,7 +42,7 @@ Anything not on this list needs the owner's approval before you use it for work.
 | Public information | Any approved tool |
 | Our internal business information | Approved tools on a business plan |
 | Client or customer information, including financial statements and anything else under an NDA | Only tools whose "Allowed for" in section 4 includes client work, on business terms that bar the vendor from training on it. Never personal or free accounts |
-| Regulated information (health data, payment card or financial account numbers, government ID numbers, voiceprints, information about children) | Not in any AI tool unless the owner grants an exception, or the tool meets every condition for regulated data the firm already handles (see the Level 1 start page). Redact account and card numbers from statements before upload; the statement is then client information |
+| Regulated information (health data, payment card or financial account numbers, government ID numbers, voiceprints, export-controlled data, information about children) | Not in any AI tool unless the owner grants an exception, or the tool meets every condition for regulated data the firm already handles (see "Regulated data your firm already handles" in the Level 1 guide, `docs/level-1.md`). Redact account and card numbers from statements before upload; the statement is then client information |
 
 *If any client contract restricts AI use on their material, add the client and the restriction here.*
 
@@ -76,9 +76,11 @@ Every AI use case is assessed on the Three Surfaces model and given a tier. The 
 | --- | --- | --- | --- | --- |
 | Low | [Security reviewer] | [Business owner of the use case] | 2 working days | Yearly |
 | Medium | [Department lead with security review] | [Business owner of the use case] | 5 working days | Every six months |
-| High | [AI governance committee] | [Business unit head] | 15 working days | Quarterly |
-| Severe | Exception only: [CISO and the committee, with an executive sponsor] | [A named executive] | 30 working days | Monthly |
-| Severe, regulated data on the designed path | [The committee with the CISO] | [Business unit head] | 30 working days | Quarterly |
+| High | [AI governance committee, or one named senior person who neither asked for the tool nor accepts its risk, with a written security review] | [Business unit head] | 15 working days | Quarterly |
+| Severe | Exception only: [CISO and whoever decides High, with an executive sponsor] | [A named executive] | 30 working days | Monthly |
+| Severe, regulated data on the designed path | [Whoever decides High, with the CISO] | [Business unit head] | 30 working days | Quarterly |
+
+When one person decides High, name a backup who passes the same test and decides when that person has a conflict or is away. HR or legal also reviews, in writing, when a wrong result could affect a person's money, job or legal position. An outside IT firm may write the security review, but someone on your own staff decides, even for Low uses.
 
 *The designed path applies only when the organization runs a program for that kind of regulated data (listed in its profile), data sensitivity is the only Severe rating, and every required treatment is Identified and confirmed in place by someone other than the requester. Everything else Severe is exception only.*
 

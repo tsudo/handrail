@@ -2,7 +2,7 @@
 
 *Template. Replace the example roles with yours. Small organizations can hold several roles in one person; what matters is that each line has a name.*
 
-| Activity | Program owner | Security | Legal or privacy | Business owner of the use case | Department lead | Business unit head | Committee | Executive sponsor |
+| Activity | Program owner | Security | Legal or privacy | Business owner of the use case | Department lead | Business unit head | Committee, or the person who decides High | Executive sponsor |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Keep the AI policy current | **A** | C | C | I | I | I | C | I |
 | Keep the organization profile current, including tighter ceilings | **A**, R | C | C | I | I | I | C | I |
@@ -21,7 +21,7 @@
 | Respond to an AI incident | C | **A**, R | R | C | I | I | I | I |
 | Disable a tool in an emergency | I | **A** (on call) | I | I | I | I | I | I |
 
-The tier routing in the [policy](policy.md) and your [profile](profile.yaml) must match this table: Low decided by security, Medium by the department lead with security review, High by the committee, Severe only by exception.
+The tier routing in the [policy](policy.md) and your [profile](profile.yaml) must match this table: Low decided by security, Medium by the department lead with security review, High by the committee, or by one named senior person who neither asked for the tool nor accepts its risk, with a written security review, Severe only by exception. When one person decides High, name a backup who passes the same test and decides when that person has a conflict or is away. HR or legal also reviews, in writing, when a wrong result could affect a person's money, job or legal position. An outside IT firm may write the security review, but someone on your own staff decides, even for Low uses.
 
 **A** accountable (one per row) · **R** does the work · **C** consulted · **I** informed
 
@@ -35,6 +35,7 @@ The tier routing in the [policy](policy.md) and your [profile](profile.yaml) mus
 | Department leads (Medium decisions) | | |
 | Business unit heads (High risk acceptance) | | |
 | Committee chair | | |
+| Senior person who decides High, if there is no committee | | |
 | Executive sponsor | | |
 | Who can disable a tool immediately | | |
 

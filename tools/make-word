@@ -34,6 +34,8 @@ FILES = [
     ("ai-use-policy.docx", "policy.md", False),
     ("incident-card.docx", "incident-card.md", False),
     ("staff-briefing.docx", "staff-briefing.md", False),
+    ("roles-and-profile.docx", "roles-and-profile.md", False),
+    ("roles-and-profile-example.docx", "roles-and-profile-example.md", False),
 ]
 FOOTER = "<!-- licence-footer -->"
 TOKEN = re.compile(r"\*\*(?P<bold>.+?)\*\*|\*(?P<italic>.+?)\*|\[(?P<text>[^\[\]]+)\]\((?P<url>[^)]+)\)|(?P<gap>\[[^\[\]]+\])")

@@ -24,7 +24,7 @@ If nobody can answer a question yet, rate it at the worst it could plausibly be 
 
 ## What the tier decides
 
-The tier decides who approves the tool, how quickly, and how often it is reviewed. At a small firm, Low is "allow," Medium is "allow with conditions," High is "the owner decides in writing," and Severe is "not without a written, time-limited exception." Larger organizations route High to a committee and Severe to an executive.
+The tier decides who approves the tool, how quickly, and how often it is reviewed. At a small firm, Low is "allow," Medium is "allow with conditions," High is "the owner decides in writing," and Severe is "not without a written, time-limited exception." Larger organizations route High to a committee or a named senior person, and Severe to an executive.
 
 Next: [place AI by what it may do](function-ladder.md).
 

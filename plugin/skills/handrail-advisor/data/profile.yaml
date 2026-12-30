@@ -21,8 +21,12 @@ backup_owner: "[Name, role]"
 routing:
   low:    {decided_by: "Security reviewer",                      accepts_risk: "Business owner of the use case", review: yearly}
   medium: {decided_by: "Department lead with security review",   accepts_risk: "Business owner of the use case", review: every six months}
-  high:   {decided_by: "AI governance committee",                accepts_risk: "Business unit head",             review: quarterly}
-  severe: {decided_by: "CISO and committee with an executive sponsor", accepts_risk: "Named executive",       review: monthly}
+  high:   {decided_by: "AI governance committee, or one named senior person who neither asked for the tool nor accepts its risk, with a written security review", accepts_risk: "Business unit head",             review: quarterly}
+  severe: {decided_by: "CISO and whoever decides High, with an executive sponsor", accepts_risk: "Named executive",       review: monthly}
+
+# If one person decides High, also name a backup who passes the same test, for
+# when that person has a conflict or is away:
+# high_backup: "[Name, role]"
 
 # Working days from a complete request to a decision.
 decision_targets: {low: 2, medium: 5, high: 15, severe: 30}

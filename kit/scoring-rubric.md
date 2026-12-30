@@ -21,7 +21,7 @@ All fourteen Three Surfaces questions with their four levels. Level 1 uses seven
 - **Low:** Public information only.
 - **Medium:** Internal business information that is not sensitive.
 - **High:** Confidential information such as strategy, proprietary code, or customer and employee personal data held under contract.
-- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, data about minors, or privileged client material.
+- **Severe:** Regulated information such as health data, payment or financial account data, government IDs, biometrics, export-controlled data, data about minors, or privileged client material.
 <!-- /rubric -->
 
 ### Retention and training: what happens to what we put in, after we use it?

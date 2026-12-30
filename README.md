@@ -8,19 +8,21 @@ Handrail is an open kit for deciding which AI tools your organization can use, o
 
 At its core is the **Three Surfaces** model. Every use of AI touches three surfaces: the **data** it handles, the **people** who see and rely on what it produces, and the **capability** it has to act on its own. Rate each Low, Medium, High or Severe. The worst rating decides.
 
+Handrail covers AI only. If you were asked to sort out governance or risk in general, start with [Where Handrail plugs in](docs/where-handrail-plugs-in.md): it lists the least to have for the rest.
+
 ## Do this today
 
-For a small business with no AI rules yet.
+For an organization of any size with no AI rules yet.
 
 <!-- today -->
-1. **Write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
-2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it.
-3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. Switch that part off until you have looked at it.
-4. **Give every other tool already in use 30 days.** Name one person who decides. By day 30 each tool has a decision, or its use stops.
+1. **Name one person who decides which AI tools are allowed. Then write down every AI tool anyone uses for work.** Include personal accounts, and AI features inside software you already pay for.
+2. **Stop this first:** client or regulated information (health, payment, government ID, anything about children) going into personal accounts, or into any plan that trains on it (the vendor uses what you type in to improve its AI).
+3. **Stop this next:** anything that sends, posts, changes or deletes things by itself. If it answers your phone or messages, have a person or voicemail ready to take over first. Then switch that part off until you have looked at it.
+4. **Give every other tool already in use 30 days.** By day 30 each tool has a decision, or its use stops.
 5. **Tell everyone today** about lines 2 and 3, and who to ask before using a new tool.
 <!-- /today -->
 
-Then set aside an afternoon for [Level 1](docs/level-1.md). It gives you a decided list and a policy.
+Keep the list in the [inventory spreadsheet](kit/inventory.xlsx); for today, the first five columns are enough. Then set aside an afternoon for [Level 1](docs/level-1.md). It gives you a decided list and a policy. A growing company does the same, then goes on to [Level 2](docs/level-2.md).
 
 ## Start here
 
@@ -28,15 +30,15 @@ Then set aside an afternoon for [Level 1](docs/level-1.md). It gives you a decid
 | --- | --- | --- |
 | New to this | [The 101](docs/101.md) | Ten minutes, the whole idea |
 | A small team that buys AI tools | [Level 1](docs/level-1.md) | A one-page policy, a rated list of your AI tools, a vendor terms check and an incident card |
-| A growing company, or customers are asking | [Level 2](docs/level-2.md) | Named owners, an intake form, an assessment record per tool, a register, a review calendar |
-| Already running a risk list, vendor process or incident plan | [Where Handrail plugs in](docs/where-handrail-plugs-in.md) | One connected set, and the least to have if you have none |
+| A growing company, or customers are asking | [Level 1](docs/level-1.md) first, then [Level 2](docs/level-2.md) | Named owners, an intake form, an assessment record per tool, a register, a review calendar |
+| Asked to sort out governance or risk in general, whether or not you have a risk list, vendor process or incident plan | [Where Handrail plugs in](docs/where-handrail-plugs-in.md) | One connected set, and the least to have if you have none |
 | Wondering which AI laws have dates | [Laws and dates](docs/laws-and-dates.md) | A short table with official links and the day each was checked |
 | Preparing for an ISO/IEC 42001 audit | [What Level 2 evidences](docs/what-level-2-evidences.md) | An honest map of what Level 2 covers and what Level 3 adds (Level 3 is planned) |
 | Mapping AI controls to SOC 2, ISO/IEC 42001, NIST or the EU AI Act | [Master crosswalk](docs/crosswalk.md) ([spreadsheet](kit/crosswalk.xlsx)) | Every control with its framework references; the spreadsheet covers eight frameworks and filters by any of them |
 
-To get the files, [download everything as one zip](https://github.com/tsudo/handrail/archive/refs/heads/main.zip), unzip it and open the `kit` folder. You do not need a GitHub account.
+To get the files, open the [latest release](https://github.com/tsudo/handrail/releases/latest), choose "Source code (zip)" under Assets, unzip it and open the `kit` folder. You do not need a GitHub account.
 
-No software is required. The policy, incident card and staff briefing are [Word files](kit/word/) you can fill in. The inventory and register are spreadsheets with drop-down lists that work out tiers for you. The other templates are plain text (Markdown) files; read them on GitHub and copy what you need. An optional skill plugin for Claude helps you score tools and draft documents.
+No software is required. The policy, incident card, staff briefing, and Level 2 roles and profile form are [Word files](kit/word/) you can fill in. The inventory and register are spreadsheets with drop-down lists that work out tiers for you. The other templates are plain text (Markdown) files; read them on GitHub and copy what you need. An optional skill plugin for Claude helps you score tools and draft documents.
 
 ## What is in the repository
 

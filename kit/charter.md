@@ -1,6 +1,6 @@
 # AI governance charter (Level 2)
 
-*Template for organizations with an AI governance committee or review board. If decisions at High sit with one person instead, keep sections 1, 4 and 6 and name that person.*
+*Template for organizations with an AI governance committee or review board. If decisions at High sit with one person instead, keep sections 1, 4, 5 and 6, name that person and a backup, and read "the committee" and "the chair" as that person.*
 
 ## 1. Purpose
 
@@ -40,7 +40,7 @@ In section 2 of the assessment record: the decision, conditions, who decided, th
 | Situation | Response |
 | --- | --- |
 | An AI tool is causing harm now | Anyone named on the roles sheet can disable it; tell the chair within the hour |
-| A High request would miss its decision target | The chair decides alone and reports at the next meeting |
+| A High request would miss its decision target | The chair decides alone and reports at the next meeting. Where one person decides instead of a committee, the backup decides and tells the executive sponsor |
 | Unapproved AI tools are found in use | The program owner records them in the register within a week; the owner of the use case has 30 days to bring them through intake or stop |
 
 ## 7. Reporting
