@@ -79,6 +79,7 @@ The Word files in `kit/word/` are made from the Markdown in `kit/`. To change on
 | --- | --- |
 | `README.md`, `CHANGELOG.md`, `SECURITY.md`, `docs/`, `kit/`, `examples/` (except the rows below) | [CC-BY-4.0](LICENSE) |
 | `data/`, `plugin/`, `tools/`, `.github/` | [Apache-2.0](LICENSE-code) |
+| `brand/` | All rights reserved. You may show the mark unchanged to refer or link to Handrail, but not as your own logo or to suggest that Handrail endorses you. |
 | `kit/assessment-record.md`, `kit/intake-form.md` (modified from the workbook's skill and intake form) | [Apache-2.0](LICENSE-code) |
 | `examples/expected-tiers.yaml` (a test fixture `tools/check` reads) | [Apache-2.0](LICENSE-code) |
 | `kit/crosswalk.xlsx`, `docs/crosswalk.md` (generated from `data/`) | [Apache-2.0](LICENSE-code) |
